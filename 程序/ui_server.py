@@ -378,6 +378,8 @@ def run_generation(body: dict, files: list[tuple[str, str, bytes]]) -> dict:
             "--workers",
             str(worker_count(body.get("workers"))),
         ]
+        if str(body.get("bury") or "").strip().lower() in {"1", "on", "true", "yes", "开启"}:
+            command.append("--bury")
         complexity = body.get("complexity")
         if complexity and model in COMPLEXITY_MODELS:
             command.extend(["--complexity", str(complexity)])
@@ -472,6 +474,7 @@ def progress_status() -> dict:
         "spent_usd": data.get("spent_usd") or 0,
         "budget_usd": data.get("budget_usd"),
         "current": current if isinstance(current, dict) else None,
+        "error": data.get("error") if isinstance(data.get("error"), str) else None,
     }
 
 

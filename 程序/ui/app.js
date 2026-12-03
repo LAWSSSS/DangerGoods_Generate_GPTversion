@@ -6,6 +6,7 @@ const state = {
   plan: null,
   folder: "",
   libraryId: "",
+  bury: "off",
 };
 
 const titles = {
@@ -355,6 +356,7 @@ function formFields() {
     budget_usd: $("budget").value,
     per_image_usd: $("per-image").value,
     workers: $("workers").value,
+    bury: state.bury,
   };
   if (!$("complexity-wrap").classList.contains("hidden")) fields.complexity = $("complexity").value;
   return fields;
@@ -690,7 +692,8 @@ function renderProgress(payload) {
   const name = current ? `正在生成 ${lane}${current.object_id || ""} ${current.object_name || ""}`.trim() : (done >= total ? "正在写入记录" : "等待下一张");
   const spent = Number(payload.spent_usd || 0).toFixed(4);
   const budget = payload.budget_usd == null ? "" : ` / ${Number(payload.budget_usd).toFixed(2)} 美元`;
-  $("progress-label").textContent = `${done} / ${total} · 成功 ${payload.ok || 0} · 失败 ${payload.failed || 0} · ${name} · 已花费 ${spent}${budget}`;
+  const reason = payload.error ? ` · ${payload.error}` : "";
+  $("progress-label").textContent = `${done} / ${total} · 成功 ${payload.ok || 0} · 失败 ${payload.failed || 0} · ${name} · 已花费 ${spent}${budget}${reason}`;
 }
 
 let progressBusy = false;
@@ -868,6 +871,15 @@ async function generate() {
 
 document.body.classList.toggle("picking", state.panel === "pick");
 
+function setBury(value) {
+  state.bury = value === "on" ? "on" : "off";
+  document.querySelectorAll("[data-bury]").forEach((button) => {
+    const on = button.dataset.bury === state.bury;
+    button.classList.toggle("active", on);
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
 function bind() {
   $("listen-host").textContent = location.host;
   window.addEventListener("resize", () => {
@@ -884,6 +896,10 @@ function bind() {
     button.addEventListener("click", () => switchPanel(button.dataset.panel));
   });
   $("menu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+  document.querySelectorAll("[data-bury]").forEach((button) => {
+    button.addEventListener("click", () => setBury(button.dataset.bury));
+  });
+  setBury(state.bury);
   for (const [id, kind] of [["bg-files", "backgrounds"], ["bg-files-more", "backgrounds"], ["obj-files", "objects"], ["obj-files-more", "objects"]]) {
     $(id).addEventListener("change", () => {
       addFiles(kind, $(id).files);

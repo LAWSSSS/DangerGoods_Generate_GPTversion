@@ -74,11 +74,45 @@ COST_RANK = (
 CALL_RESERVE_USD = 0.40
 HOPPER_WIDTH_MM = 2500
 
+# 掩埋模式专用的固定要求：前后两层遮挡、实体边界、清晰度、形态和自然度。
+BURY_RULES = (
+    "Depth — Do: read photo 1 as two layers. Its bars and coils are the near layer. "
+    "The part is the far layer, set down behind one of those bars. That near bar covers the part completely, "
+    "so the part is drawn only on the near side of the bar, and one edge of the bar cuts across the part.\n"
+    "Depth — Don't: draw any of the part that the near bar covers. No faint shape behind the steel, "
+    "no outline showing through it, no lighter patch, and no second copy beside the bar. "
+    "Don't lay the part on top of the near bar.\n"
+    "Solid — Do: one rigid metal part with its own paint, rust, and machined edges. "
+    "Its outline against the steel stays sharp, and its edges stay straight and square.\n"
+    "Solid — Don't: merge the part into a bar, a coil, or the steel pile. "
+    "Don't give the part and the steel one shared surface, and don't leave a soft blurred border where they meet.\n"
+    "Sharpness — Do: render the drawn piece as a real photograph, in the same focus and grain as the scrap around it. "
+    "Crisp hard edges, straight machined lines, one clear outline, and the real features from photo 2 where they show: "
+    "rim, port, thread, weld seam, dents, paint chips.\n"
+    "Sharpness — Don't: blur, smear, soften, or airbrush the part; no oil painting, watercolor, sketch, cartoon, "
+    "or 3D-render look; no brush strokes, no glowing rim, no pastel wash, and no melted or rounded-off edges.\n"
+    "Form — Do: keep photo 2's exact outline and proportions in the drawn piece, "
+    "so it reads as the same rigid metal part even with most of it behind steel.\n"
+    "Form — Don't: deform it into a vague blob, a lump, or an unrecognizable shape, "
+    "and don't stretch the drawn piece to fill the gap.\n"
+    "Natural — Do: make the result look real and unedited. The part looks like it has been lying in that pile: "
+    "the same light, the same color temperature, the same grain and shadow depth as the scrap around it, "
+    "the same dirt and rust level. The cut where the near bar covers it looks natural, "
+    "and the part settles at a believable angle.\n"
+    "Natural — Don't: make it look pasted on, cut-and-pasted, composited, or lit by its own light. "
+    "No mismatched white balance, no oversharp halo, no clean studio part, no random floating above the pile, "
+    "and no tilt that the steel could not hold.\n"
+)
+
 
 def explain_error(text: str | None) -> str:
     """把接口或网络报错收成可写入 metadata 的原因。"""
     raw = str(text or "").strip()
     lowered = raw.lower()
+    if "expired_secret_key" in lowered or "api key has expired" in lowered:
+        return "OpenAI 密钥已过期。请把新的 api_key 写入 程序/config_openai.yaml，然后重新生成。"
+    if "invalid_api_key" in lowered or "incorrect api key" in lowered:
+        return "OpenAI 密钥无效。请检查 程序/config_openai.yaml 里的 api_key。"
     if "safety" in lowered or "moderation_blocked" in lowered:
         if "violence" in lowered:
             return "安全系统拒绝：判定为暴力内容，这一张没有生成。"
@@ -90,6 +124,17 @@ def explain_error(text: str | None) -> str:
     if not raw:
         return "生成失败"
     return raw.splitlines()[-1][:300]
+
+
+def auth_failure(text: str) -> bool:
+    lowered = text.lower()
+    return (
+        "expired_secret_key" in lowered
+        or "invalid_api_key" in lowered
+        or "api key has expired" in lowered
+        or "incorrect api key" in lowered
+        or "http 401" in lowered
+    )
 
 
 def reserve_for(quality: str) -> float:
@@ -442,7 +487,7 @@ def prompt_body(item: dict[str, Any]) -> str:
     return f"{body} {note}" if note else body
 
 
-def build_prompt(item: dict[str, Any], scale: dict[str, Any]) -> str:
+def build_prompt(item: dict[str, Any], scale: dict[str, Any], bury: bool = False) -> str:
     size = object_size_mm(item)
     custom = str(item.get("prompt_text") or "").strip()
     shape = str(item.get("shape_en") or "").strip() or ", ".join(item.get("identity_features") or [])
@@ -487,26 +532,69 @@ def build_prompt(item: dict[str, Any], scale: dict[str, Any]) -> str:
         else ""
     )
     extra = f"\nNote — {note}" if note and note not in identity else ""
+    cap_word = "both caps" if cross_cap else "this cap"
+    if bury:
+        lead = (
+            "Do: add that one complete part to photo 1 as a solid object standing behind steel that is already in the photo. "
+            "Draw only one block of the part, 10% to 30% of it: an end face, a port, a length of the body, or part of the handle. "
+            "A completely hidden part fails. Leave the timestamp, the camera text, and the rest of photo 1 unchanged.\n"
+            "Don't: return photo 1 with nothing added, draw more than 30% of the part, draw less than 10%, "
+            "or add a second object.\n"
+            f"{BURY_RULES}"
+        )
+        size_follow = (
+            f"{cross_cap}{scale_note}The whole part, hidden part included, uses the full cap and keeps photo-2 proportions. "
+            f"It meets {cap_word}. The scrap hides part of it; it does not shrink. "
+            "If either axis would pass its cap, shrink only until it meets the cap, then stop.\n"
+        )
+        wear_dont = (
+            "Wear — Don't: leave a clean showroom patch, a grey concrete pad, a bright rim, or a paler halo. "
+            "Don't run the dirt over the edge of the near bar. "
+            "Don't rust plastic. Don't turn stainless into solid red rust.\n"
+        )
+        place = (
+            "Place — Do: set the part down behind the nearest bar of photo 1's pile, "
+            "in a hollow where that bar crosses in front of it. The rest of the part continues behind the bar, out of sight. "
+            "The drawn block stays in open light on the near side, resting on the steel, "
+            "with a soft contact shadow on the steel under it.\n"
+            "Place — Don't: float it, leave photo 2's concrete under it, stand it on a clear flat gap, "
+            "draw new bars across it, sink it under a flat plate, or leave it inside a dark shadow. "
+            "Don't enlarge the part to make it easier to see, "
+            "and don't veil the drawn piece with haze, dust, smoke, or an out-of-focus foreground bar.\n"
+            "Scale — Don't: multiply the size back, and don't grow the part to compensate for what the steel covers. "
+            "Part of the part being behind a bar is not a reason to make it bigger."
+        )
+    else:
+        lead = (
+            "Do: draw that one part complete and easy to see in an open gap. Leave the timestamp, the camera text, and the rest of photo 1 unchanged.\n"
+            "Don't: return photo 1 with nothing added, bury the part, or add a second object.\n"
+        )
+        size_follow = (
+            f"{cross_cap}{scale_note}Use the full cap, not a smaller speck. Draw one whole part that meets {cap_word} and keeps photo-2 proportions. "
+            "If either axis would pass its cap, shrink only until it meets the cap, then stop. A small cap is still one whole part.\n"
+        )
+        wear_dont = "Wear — Don't: leave a clean showroom patch, a grey concrete pad, a bright rim, or a paler halo. Don't hide the whole part. Don't rust plastic. Don't turn stainless into solid red rust.\n"
+        place = (
+            "Place — Do: set the whole part on photo 1's scrap in a clear gap. The ground under and around it stays photo 1. Bottom supported, only the near edge lightly touched by scrap, with a soft contact shadow on that scrap. The middle of the part stays visible.\n"
+            "Place — Don't: float it, leave photo 2's concrete under it, leave a gap under the body, cover its middle, or stand it upright in a hole. Nearby bars stay outside the solid part."
+        )
     return (
         f"Add 1 scrap machine part to photo 1 only: {item['id']}.\n"
-        "Do: draw that one part complete and easy to see in an open gap. Leave the timestamp, the camera text, and the rest of photo 1 unchanged.\n"
-        "Don't: return photo 1 with nothing added, bury the part, or add a second object.\n"
+        f"{lead}"
         "Photo 2 — Do: lift only the machine part off its floor. Use one view for its shape and its real parts.\n"
         "Photo 2 — Don't: bring photo 2's ground with it. No concrete, no grey floor, no floor shadow, no white gap, no photo grid, no text, and no rectangular tile around the part.\n"
         f"Shape — Do: {identity}. Use the same dull light as the scrap it touches.\n"
         "Shape — Don't: change the type, melt it, leave it out, or give it a bright sticker edge.\n"
         f"Size — Do: The hopper opening is {HOPPER_WIDTH_MM} mm and covers {_percent(scale['hopper_span'])} of this image width. "
         f"Hard cap: {axis} is {_mm(length)} mm, {opening}, and at most {length_cap} of the image width. "
-        f"{cross_cap}{scale_note}Use the full cap, not a smaller speck. Draw one whole part that meets {'both caps' if cross_cap else 'this cap'} and keeps photo-2 proportions. "
-        "If either axis would pass its cap, shrink only until it meets the cap, then stop. A small cap is still one whole part.\n"
+        f"{size_follow}"
         "Size — Don't: pass either image-width cap. Don't copy photo 2's apparent size; it is a close-up and is not a ruler. "
         f"Don't enlarge the part past its cap. Don't shrink it far below the cap, and don't skip it. Don't zoom, crop, or move the camera: photo 1's framing stays the same. {axis_ban}\n"
         f"mm — Do: {axis_rule}{cross_bit}{extra_bit}{part_bit}\n"
         "mm — Don't: exceed any listed millimeter, enlarge a part, or invent a larger overall size.\n"
         "Wear — Do: soil the whole surface to the dirt level of the scrap it touches: brown rust on steel, grey dust packed into seams and coils, black oil smears, paint only as small dull chips.\n"
-        "Wear — Don't: leave a clean showroom patch, a grey concrete pad, a bright rim, or a paler halo. Don't hide the whole part. Don't rust plastic. Don't turn stainless into solid red rust.\n"
-        "Place — Do: set the whole part on photo 1's scrap in a clear gap. The ground under and around it stays photo 1. Bottom supported, only the near edge lightly touched by scrap, with a soft contact shadow on that scrap. The middle of the part stays visible.\n"
-        "Place — Don't: float it, leave photo 2's concrete under it, leave a gap under the body, cover its middle, or stand it upright in a hole. Nearby bars stay outside the solid part."
+        f"{wear_dont}"
+        f"{place}"
         f"{extra}"
     )
 
@@ -534,6 +622,14 @@ def publish_progress(
 ) -> None:
     ok = sum(1 for item in records if (item.get("output") or {}).get("status") == "ok")
     failed = sum(1 for item in records if (item.get("output") or {}).get("status") == "error")
+    last_error = next(
+        (
+            (item.get("output") or {}).get("error_reason")
+            for item in reversed(records)
+            if (item.get("output") or {}).get("status") == "error" and (item.get("output") or {}).get("error_reason")
+        ),
+        None,
+    )
     write_progress(
         {
             "running": running,
@@ -545,6 +641,7 @@ def publish_progress(
             "spent_usd": round(spent, 6),
             "budget_usd": budget,
             "current": current,
+            "error": last_error,
         }
     )
 
@@ -649,6 +746,7 @@ def main() -> int:
     parser.add_argument("--moderation", default=None, choices=MODERATIONS)
     parser.add_argument("--n", type=int, default=None)
     parser.add_argument("--workers", type=int, default=1, choices=(1, 2, 3), help="并发生成路数，最多 3")
+    parser.add_argument("--bury", action="store_true", help="用废钢埋住物品，只露出不到百分之三十")
     parser.add_argument("--output-root", type=Path, default=None)
     parser.add_argument("--config", type=Path, default=ROOT / "config_openai.yaml")
     args, _unknown = parser.parse_known_args()
@@ -765,7 +863,7 @@ def main() -> int:
     prepared = []
     for combo_index, (_rank, model_name, rank_quality, item, background) in enumerate(pairs, start=1):
         scale = frame_scale(item, background)
-        prompt = build_prompt(item, scale)
+        prompt = build_prompt(item, scale, args.bury)
         print(
             f"[scale] {background.name} 跨度 {scale['hopper_span']:.3f} "
             f"{item['id']} {scale['length_axis']} {_percent(scale['length_fraction'])} "
@@ -808,6 +906,7 @@ def main() -> int:
             spent += (0.0 if actual is None else actual) - hold
 
     def run_lane(lane_no: int, jobs: list[dict[str, Any]]) -> None:
+        global _STOP_REQUESTED
         nonlocal interrupted
         lane_dir = generated_dir / f"路{lane_no}"
         lane_dir.mkdir(parents=True, exist_ok=True)
@@ -845,6 +944,8 @@ def main() -> int:
                     "prompt": prompt,
                     "lane": lane_no,
                 }
+                if args.bury:
+                    base_input["bury"] = True
                 hold = reserve_for(rank_quality)
                 if per_image is not None:
                     hold = min(hold, per_image)
@@ -997,6 +1098,11 @@ def main() -> int:
                         None,
                     )
                     print(f"[fail] 路{lane_no} {model_name}: {message}", file=sys.stderr)
+                    if auth_failure(message):
+                        _STOP_REQUESTED = True
+                        interrupted = True
+                        print(f"[stop] 路{lane_no} 密钥无效，已停止其余任务", file=sys.stderr)
+                        break
         finally:
             shutil.rmtree(sent_dir, ignore_errors=True)
 
@@ -1024,6 +1130,8 @@ def main() -> int:
         "spent_usd": round(spent, 6),
         "items": records,
     }
+    if args.bury:
+        metadata["bury"] = True
     if interrupted:
         metadata["interrupted"] = True
     (out_dir / "metadata.json").write_text(

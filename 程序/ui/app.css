@@ -198,6 +198,21 @@ main { padding: 1rem 1.6rem 2rem; display: flex; flex-direction: column; gap: 1r
   padding: 0.15rem 0.55rem;
 }
 .note { color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
+.bury-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.9rem;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+.bury-bar strong { display: block; }
+.bury-bar .note { margin: 0.15rem 0 0; }
+.segment { display: flex; flex: none; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: white; }
+.segment button { border: 0; background: transparent; color: var(--muted); padding: 0.4rem 0.95rem; }
+.segment button.active { background: var(--navy); color: white; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
 #bg-catalog > .actions, #obj-catalog > .actions { margin-top: 1rem; }
 .card-head .actions { margin-top: 0; }
@@ -282,8 +297,11 @@ body.picking #panel-pick {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
+  gap: 1rem;
   overflow: visible;
 }
+body.picking #panel-pick > .bury-bar { flex: 0 0 auto; }
+#panel-random .bury-bar { margin: 0.85rem 0; }
 body.picking #panel-pick .grid-2 {
   flex: 0 0 auto;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

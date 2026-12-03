@@ -39,6 +39,16 @@
 
     <main>
       <section class="panel" id="panel-pick">
+        <div class="bury-bar">
+          <div>
+            <strong>掩埋</strong>
+            <p class="note">关闭时物品完整露在空隙里。开启后废钢埋住物品，只露出一个小角或不到百分之三十的一部分。</p>
+          </div>
+          <div class="segment" role="group" aria-label="指定选取的掩埋">
+            <button type="button" data-bury="off" aria-pressed="true">关闭</button>
+            <button type="button" data-bury="on" aria-pressed="false">开启</button>
+          </div>
+        </div>
         <div class="grid-2">
           <article class="card">
             <div class="card-head">
@@ -96,6 +106,16 @@
           <div class="card-head">
             <h2>自动抽取</h2>
             <span class="count" id="pool-count">读取目录中</span>
+          </div>
+          <div class="bury-bar">
+            <div>
+              <strong>掩埋</strong>
+              <p class="note">关闭时物品完整露在空隙里。开启后废钢埋住物品，只露出一个小角或不到百分之三十的一部分。</p>
+            </div>
+            <div class="segment" role="group" aria-label="随机生成的掩埋">
+              <button type="button" data-bury="off" aria-pressed="true">关闭</button>
+              <button type="button" data-bury="on" aria-pressed="false">开启</button>
+            </div>
           </div>
           <p class="note">只填写数量。程序从项目背景库和物品库里抽取，不展示图片。生成张数是背景数量和物品数量的笛卡尔积，每一张背景都会配上每一个物品。种子留空时每次都重新抽；填写后，同一数量会抽出同一批文件。种子只固定选取，不固定成图像素。</p>
           <div class="form-grid">
