@@ -47,12 +47,14 @@
             </div>
             <p class="note">进入文件夹后可以单选或批量选择图像。项目库可以全选，或按住 Shift 连续勾选。不显示图片。</p>
             <div class="actions">
-              <label class="button" for="bg-files">打开文件夹</label>
-              <label class="button secondary" for="bg-files-more">选择文件</label>
+              <label class="button">打开文件夹
+                <input id="bg-files" class="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+              </label>
+              <label class="button secondary">选择文件
+                <input id="bg-files-more" class="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+              </label>
               <button type="button" class="button ghost" id="bg-library">打开项目背景库</button>
             </div>
-            <input id="bg-files" class="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
-            <input id="bg-files-more" class="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
             <div id="bg-catalog" hidden>
               <div class="actions">
                 <button type="button" class="button secondary" id="bg-all">全选</button>
@@ -69,12 +71,14 @@
             </div>
             <p class="note">进入文件夹后可以单选或批量选择图像。文件名需要能对上尺寸目录。项目库可以全选，或按住 Shift 连续勾选。</p>
             <div class="actions">
-              <label class="button" for="obj-files">打开文件夹</label>
-              <label class="button secondary" for="obj-files-more">选择文件</label>
+              <label class="button">打开文件夹
+                <input id="obj-files" class="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+              </label>
+              <label class="button secondary">选择文件
+                <input id="obj-files-more" class="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+              </label>
               <button type="button" class="button ghost" id="obj-library">打开项目物品库</button>
             </div>
-            <input id="obj-files" class="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
-            <input id="obj-files-more" class="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
             <div id="obj-catalog" hidden>
               <div class="actions">
                 <button type="button" class="button secondary" id="obj-all">全选</button>
@@ -131,6 +135,13 @@
           </label>
           <label>单张上限（美元）
             <input id="per-image" type="number" min="0.01" step="0.01" placeholder="留空默认 0.05">
+          </label>
+          <label>并发
+            <select id="workers">
+              <option value="1">1 路</option>
+              <option value="2">2 路</option>
+              <option value="3">3 路</option>
+            </select>
           </label>
         </div>
         <p class="note" id="budget-note"></p>
@@ -199,12 +210,6 @@
           </div>
           <p class="note" id="progress-label">正在生成</p>
         </div>
-        <!-- 导出先关闭
-        <div class="history-bar">
-          <button type="button" class="button" id="export-images">导出生成图</button>
-          <p class="note" id="export-note"></p>
-        </div>
-        -->
         <div id="history"></div>
         <article class="card hidden" id="result-window">
           <div class="card-head">

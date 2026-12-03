@@ -31,16 +31,14 @@ function addFiles(kind, fileList) {
       file,
       checked: true,
       id: match ? match.id : "",
-      label: match ? `${match.id} ${match.name}` : "",
+      label: match ? match.name : "",
       known: kind === "backgrounds" || Boolean(match),
     });
   }
-  renderLists();
+  renderLists(kind);
 }
 
-function renderLists() {
-  renderFileList($("bg-list"), state.backgrounds, "backgrounds");
-  renderFileList($("obj-list"), state.objects, "objects");
+function refreshSelectionCounts() {
   const bg = [...state.backgrounds.values()].filter((item) => item.checked).length;
   const obj = [...state.objects.values()].filter((item) => item.checked && item.known).length;
   $("bg-count").textContent = bg ? `${bg} 张` : "未选择";
@@ -48,7 +46,14 @@ function renderLists() {
   updateJobCount();
 }
 
+function renderLists(kind) {
+  if (!kind || kind === "backgrounds") renderFileList($("bg-list"), state.backgrounds, "backgrounds");
+  if (!kind || kind === "objects") renderFileList($("obj-list"), state.objects, "objects");
+  refreshSelectionCounts();
+}
+
 function renderFileList(box, files, kind) {
+  const scroll = box.scrollTop;
   box.replaceChildren();
   for (const [name, item] of files) {
     const row = document.createElement("label");
@@ -58,18 +63,23 @@ function renderFileList(box, files, kind) {
     input.checked = item.checked;
     input.addEventListener("change", () => {
       item.checked = input.checked;
-      renderLists();
+      refreshSelectionCounts();
     });
     const text = document.createElement("span");
-    text.textContent = name;
+    text.textContent = kind === "objects" && item.known && item.label ? item.label : name;
     if (kind === "objects") {
       const detail = document.createElement("small");
-      detail.textContent = item.known ? item.label : "对不上尺寸目录";
+      detail.textContent = item.known ? item.id : "对不上尺寸目录";
       text.append(detail);
     }
+    row.addEventListener("mousedown", (event) => {
+      if (event.shiftKey) event.preventDefault();
+    });
     row.append(input, text);
     box.append(row);
   }
+  box.scrollTop = scroll;
+  balanceColumn(kind);
 }
 
 const catalogAnchor = { backgrounds: -1, objects: -1 };
@@ -108,19 +118,19 @@ function applyLibrary(kind, key, checked) {
     file: null,
     checked: true,
     id: match.id,
-    label: `${match.id} ${match.name}`,
+    label: match.name,
     known: true,
   });
 }
 
 function setLibraryItem(kind, key, checked) {
   applyLibrary(kind, key, checked);
-  renderLists();
+  renderLists(kind);
 }
 
 function selectCatalog(kind, checked) {
   for (const item of catalogEntries(kind)) applyLibrary(kind, item.key, checked);
-  renderLists();
+  renderLists(kind);
   catalogList(kind).querySelectorAll("input[type=checkbox]").forEach((input) => {
     input.checked = checked;
   });
@@ -130,6 +140,7 @@ function renderCatalog(kind) {
   const box = catalogList(kind);
   const source = kind === "backgrounds" ? state.backgrounds : state.objects;
   const items = catalogEntries(kind);
+  const scroll = box.scrollTop;
   box.replaceChildren();
   items.forEach((item, index) => {
     const row = document.createElement("label");
@@ -138,20 +149,35 @@ function renderCatalog(kind) {
     input.type = "checkbox";
     const picked = source.get(item.key);
     input.checked = Boolean(picked && picked.checked);
-    input.addEventListener("click", (event) => {
-      if (event.shiftKey && catalogAnchor[kind] >= 0) {
-        const start = Math.min(catalogAnchor[kind], index);
-        const end = Math.max(catalogAnchor[kind], index);
-        const boxes = box.querySelectorAll("input[type=checkbox]");
-        for (let cursor = start; cursor <= end; cursor += 1) {
-          applyLibrary(kind, items[cursor].key, input.checked);
-          boxes[cursor].checked = input.checked;
-        }
-        renderLists();
+    let shiftRange = false;
+    row.addEventListener("mousedown", (event) => {
+      if (event.shiftKey) event.preventDefault();
+    });
+    row.addEventListener("click", (event) => {
+      if (!(event.shiftKey && catalogAnchor[kind] >= 0)) return;
+      event.preventDefault();
+      shiftRange = true;
+      const next = !input.checked;
+      const start = Math.min(catalogAnchor[kind], index);
+      const end = Math.max(catalogAnchor[kind], index);
+      const boxes = box.querySelectorAll("input[type=checkbox]");
+      for (let cursor = start; cursor <= end; cursor += 1) {
+        applyLibrary(kind, items[cursor].key, next);
+        boxes[cursor].checked = next;
       }
       catalogAnchor[kind] = index;
+      renderLists(kind);
     });
-    input.addEventListener("change", () => setLibraryItem(kind, item.key, input.checked));
+    input.addEventListener("change", () => {
+      if (shiftRange) {
+        shiftRange = false;
+        const current = source.get(item.key);
+        input.checked = Boolean(current && current.checked);
+        return;
+      }
+      catalogAnchor[kind] = index;
+      setLibraryItem(kind, item.key, input.checked);
+    });
     const text = document.createElement("span");
     text.textContent = item.title;
     if (item.detail) {
@@ -162,6 +188,51 @@ function renderCatalog(kind) {
     row.append(input, text);
     box.append(row);
   });
+  box.scrollTop = scroll;
+  balanceColumn(kind);
+}
+
+function rowsBoxHeight(list, count) {
+  list.style.height = "auto";
+  list.style.maxHeight = "none";
+  const rows = [...list.querySelectorAll(".row")];
+  if (!rows.length) return 0;
+  const sample = rows.slice(0, count);
+  const unit = sample.reduce((sum, row) => sum + row.offsetHeight, 0) / sample.length;
+  const border = list.offsetHeight - list.clientHeight;
+  return Math.ceil(unit * count + Math.max(border, 0));
+}
+
+function lockList(list, height) {
+  if (!height) {
+    list.style.flex = "";
+    list.style.height = "";
+    list.style.minHeight = "";
+    list.style.maxHeight = "";
+    return;
+  }
+  const size = `${height}px`;
+  list.style.flex = "0 0 auto";
+  list.style.height = size;
+  list.style.minHeight = size;
+  list.style.maxHeight = size;
+}
+
+function balanceColumn(kind) {
+  const catalog = $(kind === "backgrounds" ? "bg-catalog" : "obj-catalog");
+  const unselected = catalogList(kind);
+  const selected = $(kind === "backgrounds" ? "bg-list" : "obj-list");
+  catalog.style.flex = "";
+  catalog.style.minHeight = "";
+  if (catalog.hidden) {
+    lockList(selected, rowsBoxHeight(selected, 5));
+    return;
+  }
+  const unselectedHeight = rowsBoxHeight(unselected, 5);
+  const selectedHeight = rowsBoxHeight(selected, 5);
+  const same = Math.max(unselectedHeight, selectedHeight);
+  lockList(unselected, unselectedHeight ? same : 0);
+  lockList(selected, selectedHeight ? same : 0);
 }
 
 function toggleCatalog(kind) {
@@ -252,6 +323,7 @@ function syncQuality() {
 
 function switchPanel(name) {
   state.panel = name;
+  document.body.classList.toggle("picking", name === "pick");
   document.querySelectorAll(".nav-item").forEach((button) => button.classList.toggle("active", button.dataset.panel === name));
   for (const id of ["pick", "random", "library", "config", "result"]) {
     $(`panel-${id}`).classList.toggle("hidden", name !== id);
@@ -282,6 +354,7 @@ function formFields() {
     quality: $("quality").value,
     budget_usd: $("budget").value,
     per_image_usd: $("per-image").value,
+    workers: $("workers").value,
   };
   if (!$("complexity-wrap").classList.contains("hidden")) fields.complexity = $("complexity").value;
   return fields;
@@ -352,7 +425,7 @@ function showResult(payload, failed) {
     const obj = payload.selection.objects.length;
     box.append(line(`笛卡尔积 ${bg} × ${obj} = ${payload.selection.count} 张`));
   }
-  box.append(resultGrid((payload.items || []).map((item) => ({
+  box.append(resultBrowser((payload.items || []).map((item) => ({
       input: { object_id: item.object_id, object_name: item.object_name, background_source: item.background },
       output: {
         status: item.status,
@@ -365,10 +438,18 @@ function showResult(payload, failed) {
   }))));
 }
 
-function resultGrid(items) {
+function resultBrowser(items) {
+  const mount = document.createElement("div");
+  const showGrid = () => mount.replaceChildren(resultGrid(items, showOne));
+  const showOne = (item) => mount.replaceChildren(photoDetail(item, showGrid));
+  showGrid();
+  return mount;
+}
+
+function resultGrid(items, onOpen) {
   const grid = document.createElement("div");
   grid.className = "result-grid";
-  for (const item of items || []) grid.append(resultBlock(item));
+  for (const item of items || []) grid.append(resultBlock(item, onOpen));
   return grid;
 }
 
@@ -381,22 +462,50 @@ function appendShot(wrap, url) {
   wrap.append(image);
 }
 
-function resultBlock(item) {
-  const wrap = document.createElement("section");
+function resultBlock(item, onOpen) {
+  const wrap = document.createElement("button");
+  wrap.type = "button";
+  wrap.className = "result-cell";
   const source = item.input || {};
   const output = item.output || {};
-  const title = document.createElement("p");
-  const cost = output.cost_usd == null ? "" : ` $${Number(output.cost_usd).toFixed(4)}`;
-  title.textContent = `${source.object_id || ""} ${source.object_name || ""} × ${source.background_source || ""} ${output.status || ""}${cost}`;
+  if (output.status === "ok" && item.image_url) appendShot(wrap, item.image_url);
+  else {
+    const blank = document.createElement("span");
+    blank.className = "result-missing";
+    blank.textContent = output.status || "无图片";
+    wrap.append(blank);
+  }
+  const title = document.createElement("span");
+  title.className = "result-caption";
+  title.textContent = `${source.object_id || ""} ${source.object_name || ""} × ${source.background_source || ""}`.trim();
   wrap.append(title);
   const reason = output.error_reason || output.error;
   if (reason && output.status !== "ok") {
-    const note = document.createElement("p");
+    const note = document.createElement("span");
     note.className = "bad";
     note.textContent = reason;
     wrap.append(note);
   }
-  if (output.status === "ok") appendShot(wrap, item.image_url);
+  wrap.addEventListener("click", () => onOpen(item));
+  return wrap;
+}
+
+function photoDetail(item, onBack) {
+  const wrap = document.createElement("div");
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "button ghost result-back";
+  back.textContent = "返回照片";
+  back.addEventListener("click", onBack);
+  const layout = document.createElement("div");
+  layout.className = "result-detail";
+  const output = item.output || {};
+  if (output.status === "ok" && item.image_url) {
+    const frame = document.createElement("div");
+    frame.className = "result-frame";
+    appendShot(frame, item.image_url);
+    layout.append(frame);
+  }
   const pre = document.createElement("pre");
   pre.className = "meta";
   const copy = { ...item };
@@ -406,37 +515,10 @@ function resultBlock(item) {
     delete copy.output.annotated_image;
   }
   pre.textContent = JSON.stringify(copy, null, 2);
-  wrap.append(pre);
+  layout.append(pre);
+  wrap.append(back, layout);
   return wrap;
 }
-
-/*
-function exportNote(payload) {
-  if (!payload.recorded && !payload.added) return "还没有导出。生成图会放进 output/导出生成图，已导出的下次会跳过。";
-  const added = payload.added == null ? "" : `本次新增 ${payload.added} 张，跳过 ${payload.skipped} 张。`;
-  return `上次导出到 ${payload.destination}。${added}已记录 ${payload.count} 张。`;
-}
-
-async function loadExportNote() {
-  const response = await fetch("/api/export");
-  const payload = await response.json();
-  $("export-note").textContent = exportNote(payload);
-}
-
-async function exportImages() {
-  const button = $("export-images");
-  button.disabled = true;
-  try {
-    const response = await fetch("/api/export", { method: "POST" });
-    const payload = await response.json();
-    $("export-note").textContent = response.ok ? exportNote({ ...payload, recorded: true }) : (payload.error || "导出失败");
-  } catch (error) {
-    $("export-note").textContent = error.message || "导出失败";
-  } finally {
-    button.disabled = false;
-  }
-}
-*/
 
 async function loadRuns(openFolder) {
   const response = await fetch("/api/runs");
@@ -462,7 +544,7 @@ async function openRun(folder) {
   box.replaceChildren();
   const summary = document.createElement("p");
   summary.textContent = `花费 ${Number(payload.spent_usd || 0).toFixed(4)} / ${Number(payload.budget_usd || 0).toFixed(2)} 美元。`;
-  box.append(summary, resultGrid(payload.items));
+  box.append(summary, resultBrowser(payload.items));
   document.querySelectorAll(".history-window").forEach((button) => {
     button.classList.toggle("active", button.dataset.folder === folder);
   });
@@ -494,7 +576,7 @@ function markLibrary() {
     button.classList.toggle("active", selected);
     if (selected) current = button;
   }
-  if (current) current.scrollIntoView({ block: "nearest" });
+  if (current && state.panel === "library") current.scrollIntoView({ block: "nearest" });
 }
 
 function numberFields(box, values) {
@@ -604,7 +686,8 @@ function renderProgress(payload) {
   fill.style.width = `${percent}%`;
   track.setAttribute("aria-valuemax", String(total));
   track.setAttribute("aria-valuenow", String(done));
-  const name = current ? `正在生成 ${current.object_id || ""} ${current.object_name || ""}`.trim() : (done >= total ? "正在写入记录" : "等待下一张");
+  const lane = current && current.lane ? `路${current.lane} ` : "";
+  const name = current ? `正在生成 ${lane}${current.object_id || ""} ${current.object_name || ""}`.trim() : (done >= total ? "正在写入记录" : "等待下一张");
   const spent = Number(payload.spent_usd || 0).toFixed(4);
   const budget = payload.budget_usd == null ? "" : ` / ${Number(payload.budget_usd).toFixed(2)} 美元`;
   $("progress-label").textContent = `${done} / ${total} · 成功 ${payload.ok || 0} · 失败 ${payload.failed || 0} · ${name} · 已花费 ${spent}${budget}`;
@@ -690,6 +773,15 @@ async function probeDisk() {
   const runs = (await response.json()).runs || [];
   const folder = candidateFolder(runs);
   if (!folder || runs.some((run) => run.folder === folder)) return null;
+  const progress = await fetch("/api/progress");
+  if (progress.ok) {
+    const payload = await progress.json();
+    if (payload.folder === folder && Number(payload.done) > 0) {
+      diskWatch.folder = folder;
+      diskWatch.count = Number(payload.done);
+      return payload;
+    }
+  }
   let count = diskWatch.folder === folder ? diskWatch.count : 0;
   while (await imageReady(folder, count + 1)) count += 1;
   diskWatch.folder = folder;
@@ -774,8 +866,20 @@ async function generate() {
   }
 }
 
+document.body.classList.toggle("picking", state.panel === "pick");
+
 function bind() {
   $("listen-host").textContent = location.host;
+  window.addEventListener("resize", () => {
+    if (state.panel !== "pick") return;
+    balanceColumn("backgrounds");
+    balanceColumn("objects");
+  });
+  document.fonts.ready.then(() => {
+    if (state.panel !== "pick") return;
+    balanceColumn("backgrounds");
+    balanceColumn("objects");
+  });
   document.querySelectorAll(".nav-item").forEach((button) => {
     button.addEventListener("click", () => switchPanel(button.dataset.panel));
   });
@@ -792,8 +896,6 @@ function bind() {
   $("bg-none").addEventListener("click", () => selectCatalog("backgrounds", false));
   $("obj-all").addEventListener("click", () => selectCatalog("objects", true));
   $("obj-none").addEventListener("click", () => selectCatalog("objects", false));
-  // $("export-images").addEventListener("click", exportImages);
-  // loadExportNote();
   $("open-output").addEventListener("click", () => reveal("output"));
   $("back-history").addEventListener("click", showHistory);
   $("preview").addEventListener("click", previewPlan);

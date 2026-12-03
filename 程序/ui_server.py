@@ -7,7 +7,6 @@ import json
 import mimetypes
 import os
 import random
-# import shutil
 import signal
 import subprocess
 import sys
@@ -340,6 +339,17 @@ def materialize_backgrounds(names: list[str], files: list[tuple[str, str, bytes]
     return ready
 
 
+def worker_count(raw) -> int:
+    text = "1" if raw is None or str(raw).strip() == "" else str(raw).strip()
+    try:
+        value = int(text)
+    except ValueError:
+        raise ValueError("并发必须是 1、2 或 3") from None
+    if value not in (1, 2, 3):
+        raise ValueError("并发必须是 1、2 或 3")
+    return value
+
+
 def run_generation(body: dict, files: list[tuple[str, str, bytes]]) -> dict:
     model = str(body.get("model") or "gpt-image-2")
     quality = str(body.get("quality") or "low")
@@ -365,6 +375,8 @@ def run_generation(body: dict, files: list[tuple[str, str, bytes]]) -> dict:
             *objects,
             "--backgrounds",
             *background_args,
+            "--workers",
+            str(worker_count(body.get("workers"))),
         ]
         complexity = body.get("complexity")
         if complexity and model in COMPLEXITY_MODELS:
@@ -423,6 +435,15 @@ def settle_progress() -> None:
     engine.write_progress(data)
 
 
+def count_generated(folder: str) -> int:
+    if not folder or folder in {".", ".."} or "/" in folder or "\\" in folder:
+        return 0
+    directory = OUTPUT / "results" / folder / "生成图"
+    if not directory.is_dir():
+        return 0
+    return sum(1 for path in directory.iterdir() if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES)
+
+
 def progress_status() -> dict:
     path = OUTPUT / "progress.json"
     data: dict = {}
@@ -439,11 +460,13 @@ def progress_status() -> dict:
         data["running"] = False
         data["current"] = None
     current = data.get("current") if data.get("running") else None
+    folder = str(data.get("folder") or "")
+    done = max(int(data.get("done") or 0), count_generated(folder))
     return {
         "running": bool(data.get("running")),
-        "folder": data.get("folder") or "",
+        "folder": folder,
         "total": int(data.get("total") or 0),
-        "done": int(data.get("done") or 0),
+        "done": done,
         "ok": int(data.get("ok") or 0),
         "failed": int(data.get("failed") or 0),
         "spent_usd": data.get("spent_usd") or 0,
@@ -563,83 +586,6 @@ def run_detail(folder: str) -> dict:
             item["image_url"] = media_url(folder, relative)
     data["folder"] = folder
     return data
-
-
-# EXPORT_DIR_NAME = "导出生成图"
-# 
-# 
-# def export_state_path() -> Path:
-#     return OUTPUT / "export_state.json"
-# 
-# 
-# def load_export_state() -> dict:
-#     path = export_state_path()
-#     if not path.is_file():
-#         return {"destination": EXPORT_DIR_NAME, "copied": {}}
-#     try:
-#         data = json.loads(path.read_text(encoding="utf-8"))
-#     except (OSError, json.JSONDecodeError):
-#         return {"destination": EXPORT_DIR_NAME, "copied": {}}
-#     destination = str(data.get("destination") or EXPORT_DIR_NAME)
-#     if not destination or destination in {".", "..", "results"} or "/" in destination or "\\" in destination:
-#         destination = EXPORT_DIR_NAME
-#     copied = data.get("copied") if isinstance(data.get("copied"), dict) else {}
-#     return {"destination": destination, "copied": {str(key): str(value) for key, value in copied.items()}}
-# 
-# 
-# def export_status() -> dict:
-#     state = load_export_state()
-#     folder = OUTPUT / state["destination"]
-#     present = sum(1 for name in state["copied"].values() if (folder / Path(name).name).is_file())
-#     return {"destination": f"output/{state['destination']}", "count": present, "recorded": bool(export_state_path().is_file())}
-# 
-# 
-# def export_generated() -> dict:
-#     state = load_export_state()
-#     destination = state["destination"]
-#     folder = OUTPUT / destination
-#     folder.mkdir(parents=True, exist_ok=True)
-#     copied = dict(state["copied"])
-#     added = 0
-#     skipped = 0
-#     root = OUTPUT / "results"
-#     if root.is_dir():
-#         for meta_path in sorted(root.glob("*/metadata.json")):
-#             try:
-#                 data = json.loads(meta_path.read_text(encoding="utf-8"))
-#             except (OSError, json.JSONDecodeError):
-#                 continue
-#             run_dir = meta_path.parent.resolve()
-#             run_name = meta_path.parent.name
-#             for item in data.get("items") or []:
-#                 output = item.get("output") or {}
-#                 relative = output.get("generated_image")
-#                 if output.get("status") != "ok" or not relative:
-#                     continue
-#                 source = (meta_path.parent / relative).resolve()
-#                 if run_dir not in source.parents or not source.is_file():
-#                     continue
-#                 key = f"{run_name}/{relative}"
-#                 filename = Path(str(copied.get(key) or f"{run_name}_{source.name}")).name
-#                 target = folder / filename
-#                 if key in copied and target.is_file():
-#                     skipped += 1
-#                     continue
-#                 if target.exists():
-#                     stem, suffix = target.stem, target.suffix
-#                     number = 2
-#                     while (folder / f"{stem}_{number}{suffix}").exists():
-#                         number += 1
-#                     filename = f"{stem}_{number}{suffix}"
-#                     target = folder / filename
-#                 shutil.copy2(source, target)
-#                 copied[key] = filename
-#                 added += 1
-#     export_state_path().write_text(
-#         json.dumps({"destination": destination, "copied": copied}, ensure_ascii=False, indent=2) + "\n",
-#         encoding="utf-8",
-#     )
-#     return {"destination": f"output/{destination}", "added": added, "skipped": skipped, "count": len(copied)}
 
 
 def output_image(relative: str) -> Path | None:
@@ -788,9 +734,6 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path == "/api/progress":
             self.send_json(progress_status())
             return
-#         if parsed.path == "/api/export":
-#             self.send_json(export_status())
-#             return
         if parsed.path == "/api/runs":
             self.send_json({"runs": list_runs()})
             return
@@ -810,9 +753,6 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
         try:
-#             if path == "/api/export":
-#                 self.send_json(export_generated())
-#                 return
             if path == "/api/reveal":
                 body = self.read_json()
                 reveal(str(body.get("kind") or ""), str(body.get("folder") or ""))

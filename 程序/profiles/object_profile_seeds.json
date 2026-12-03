@@ -7,8 +7,8 @@
   "objects": [
     {
       "id": "S01",
-      "reference": "红色 CCS 长型工业气瓶.png",
-      "name": "红色 CCS 长型工业气瓶",
+      "reference": "1-01_红色 CCS 长型工业气瓶.png",
+      "name": "1-01 红色 CCS 长型工业气瓶",
       "category": "气瓶",
       "original": "气瓶1.jpg",
       "material": "painted_steel",
@@ -44,8 +44,8 @@
     },
     {
       "id": "S02",
-      "reference": "银色旋钮阀小型气瓶.png",
-      "name": "银色旋钮阀小型气瓶",
+      "reference": "1-02_银色旋钮阀小型气瓶.png",
+      "name": "1-02 银色旋钮阀小型气瓶",
       "category": "气瓶",
       "original": "气瓶2.jpg",
       "material": "stainless_steel",
@@ -80,8 +80,8 @@
     },
     {
       "id": "S03",
-      "reference": "绿色 QL5 螺旋千斤顶.png",
-      "name": "绿色 QL5 螺旋千斤顶",
+      "reference": "1-03_绿色 QL5 螺旋千斤顶.png",
+      "name": "1-03 绿色 QL5 螺旋千斤顶",
       "category": "千斤顶",
       "original": "千斤顶1.jpg",
       "material": "painted_castiron",
@@ -120,8 +120,8 @@
     },
     {
       "id": "S04",
-      "reference": "红黄卧式轮式液压千斤顶.png",
-      "name": "红黄卧式轮式液压千斤顶",
+      "reference": "1-04_红黄卧式轮式液压千斤顶.png",
+      "name": "1-04 红黄卧式轮式液压千斤顶",
       "category": "千斤顶",
       "original": "千斤顶2.jpg",
       "material": "painted_steel",
@@ -158,8 +158,8 @@
     },
     {
       "id": "S05",
-      "reference": "红色 AESTAR 杀虫气雾罐.png",
-      "name": "红色 AESTAR 杀虫气雾罐",
+      "reference": "1-05_红色 AESTAR 杀虫气雾罐.png",
+      "name": "1-05 红色 AESTAR 杀虫气雾罐",
       "category": "杀虫剂罐",
       "original": "杀虫剂罐2.jpg",
       "material": "aerosol_can",
@@ -194,8 +194,8 @@
     },
     {
       "id": "S06",
-      "reference": "紫粉色 Raid 杀虫气雾罐.png",
-      "name": "紫粉色 Raid 杀虫气雾罐",
+      "reference": "1-06_紫粉色 Raid 杀虫气雾罐.png",
+      "name": "1-06 紫粉色 Raid 杀虫气雾罐",
       "category": "杀虫剂罐",
       "original": "杀虫剂罐1.jpg",
       "material": "aerosol_can",
@@ -230,8 +230,8 @@
     },
     {
       "id": "S07",
-      "reference": "黑色黄标双耳液压缸.png",
-      "name": "黑色黄标双耳液压缸",
+      "reference": "1-07_黑色黄标双耳液压缸.png",
+      "name": "1-07 黑色黄标双耳液压缸",
       "category": "液压缸",
       "original": "液压缸2.jpg",
       "material": "painted_steel_chrome",
@@ -274,8 +274,8 @@
     },
     {
       "id": "S08",
-      "reference": "黄色双耳液压缸（剖视参考）.png",
-      "name": "黄色双耳液压缸（剖视参考）",
+      "reference": "1-08_黄色双耳液压缸（剖视参考）.png",
+      "name": "1-08 黄色双耳液压缸（剖视参考）",
       "category": "液压缸",
       "original": "液压缸1.jpg",
       "material": "painted_steel_chrome",
@@ -316,8 +316,8 @@
     },
     {
       "id": "S09",
-      "reference": "红黑短型弹簧后减震器.png",
-      "name": "红黑短型弹簧后减震器",
+      "reference": "1-09_红黑短型弹簧后减震器.png",
+      "name": "1-09 红黑短型弹簧后减震器",
       "category": "减震器",
       "original": "液压减震器2.jpg",
       "material": "mixed_shock",
@@ -354,8 +354,8 @@
     },
     {
       "id": "S10",
-      "reference": "黑色长型摩托车弹簧减震器.png",
-      "name": "黑色长型摩托车弹簧减震器",
+      "reference": "1-10_黑色长型摩托车弹簧减震器.png",
+      "name": "1-10 黑色长型摩托车弹簧减震器",
       "category": "减震器",
       "original": "液压减震器1.jpg",
       "material": "mixed_shock",
@@ -394,8 +394,8 @@
     },
     {
       "id": "S12",
-      "reference": "深绿色剖分式轴承座.png",
-      "name": "深绿色剖分式轴承座",
+      "reference": "1-11_深绿色剖分式轴承座.png",
+      "name": "1-11 深绿色剖分式轴承座",
       "category": "轴承座",
       "original": "a轴承座1.jpg",
       "material": "painted_castiron",
@@ -437,8 +437,8 @@
     },
     {
       "id": "S14",
-      "reference": "不锈钢立式管道过滤容器.png",
-      "name": "不锈钢立式管道过滤容器",
+      "reference": "1-12_不锈钢立式管道过滤容器.png",
+      "name": "1-12 不锈钢立式管道过滤容器",
       "category": "分离过滤器",
       "original": "分离过滤器1.jpg",
       "material": "stainless_steel",
@@ -476,8 +476,8 @@
     },
     {
       "id": "S15",
-      "reference": "DN25 蓝柄螺纹不锈钢球阀.png",
-      "name": "DN25 蓝柄螺纹不锈钢球阀",
+      "reference": "1-13_DN25 蓝柄螺纹不锈钢球阀.png",
+      "name": "1-13 DN25 蓝柄螺纹不锈钢球阀",
       "category": "阀门",
       "material": "stainless_steel",
       "dimensions": {
@@ -515,8 +515,8 @@
     },
     {
       "id": "S17",
-      "reference": "保赐利 400ml 自喷漆罐.png",
-      "name": "保赐利 400ml 自喷漆罐",
+      "reference": "1-14_保赐利 400ml 自喷漆罐.png",
+      "name": "1-14 保赐利 400ml 自喷漆罐",
       "category": "自喷漆罐",
       "original": "自喷漆罐.jpg",
       "material": "aerosol_can",
@@ -552,8 +552,8 @@
     },
     {
       "id": "S18",
-      "reference": "青绿色立式小型压力储液罐.png",
-      "name": "青绿色立式小型压力储液罐",
+      "reference": "1-15_青绿色立式小型压力储液罐.png",
+      "name": "1-15 青绿色立式小型压力储液罐",
       "category": "储罐",
       "original": "集油器2.jpg",
       "material": "painted_steel",
@@ -590,8 +590,8 @@
     },
     {
       "id": "S19",
-      "reference": "DN200 蓝手轮双法兰球阀.png",
-      "name": "DN200 蓝手轮双法兰球阀",
+      "reference": "1-16_DN200 蓝手轮双法兰球阀.png",
+      "name": "1-16 DN200 蓝手轮双法兰球阀",
       "category": "阀门",
       "original": "aDN350 球阀1.jpg",
       "material": "cast_steel",
@@ -631,8 +631,8 @@
     },
     {
       "id": "S20",
-      "reference": "DN100 蓝手轮双法兰截止阀.png",
-      "name": "DN100 蓝手轮双法兰截止阀",
+      "reference": "1-17_DN100 蓝手轮双法兰截止阀.png",
+      "name": "1-17 DN100 蓝手轮双法兰截止阀",
       "category": "阀门",
       "material": "cast_steel",
       "dimensions": {
@@ -671,8 +671,8 @@
     },
     {
       "id": "S21",
-      "reference": "DN350 蓝手轮大型角式阀.png",
-      "name": "DN350 蓝手轮大型角式阀",
+      "reference": "1-18_DN350 蓝手轮大型角式阀.png",
+      "name": "1-18 DN350 蓝手轮大型角式阀",
       "category": "阀门",
       "original": "aDN350 球阀.jpg",
       "material": "cast_steel",
@@ -711,8 +711,8 @@
     },
     {
       "id": "S22",
-      "reference": "黑端盖铝型材气缸.png",
-      "name": "黑端盖铝型材气缸",
+      "reference": "1-19_黑端盖铝型材气缸.png",
+      "name": "1-19 黑端盖铝型材气缸",
       "category": "气缸",
       "original": "气缸2.jpg",
       "material": "aluminium_steel",
@@ -754,8 +754,8 @@
     },
     {
       "id": "S23",
-      "reference": "灰端盖拉杆式气动缸.png",
-      "name": "灰端盖拉杆式气动缸",
+      "reference": "1-20_灰端盖拉杆式气动缸.png",
+      "name": "1-20 灰端盖拉杆式气动缸",
       "category": "气缸",
       "original": "气缸.png",
       "material": "aluminium_steel",
@@ -795,8 +795,8 @@
     },
     {
       "id": "S24",
-      "reference": "黑端盖大型 ARK 拉杆气缸.png",
-      "name": "黑端盖大型 ARK 拉杆气缸",
+      "reference": "1-21_黑端盖大型 ARK 拉杆气缸.png",
+      "name": "1-21 黑端盖大型 ARK 拉杆气缸",
       "category": "气缸",
       "original": "气缸1.jpg",
       "material": "aluminium_steel",
@@ -837,8 +837,8 @@
     },
     {
       "id": "S25",
-      "reference": "白色 PP 广口带盖圆罐.png",
-      "name": "白色 PP 广口带盖圆罐",
+      "reference": "1-22_白色 PP 广口带盖圆罐.png",
+      "name": "1-22 白色 PP 广口带盖圆罐",
       "category": "密封胶罐",
       "original": "密封胶罐.jpg",
       "material": "plastic_pp",
@@ -874,8 +874,8 @@
     },
     {
       "id": "S26",
-      "reference": "GLORIA 6kg 红色带管灭火器.png",
-      "name": "GLORIA 6kg 红色带管灭火器",
+      "reference": "1-23_GLORIA 6kg 红色带管灭火器.png",
+      "name": "1-23 GLORIA 6kg 红色带管灭火器",
       "category": "灭火器",
       "original": "灭火器.jpg",
       "material": "fire_extinguisher",
@@ -910,12 +910,12 @@
       ],
       "evidence_note": "含阀总高 500 mm、筒径 150 mm，对照 GLORIA PD6GA 说明书。",
       "status": "public_specification",
-      "shape_en": "thick red cylinder, red handle, black curved hose, black base, white-red label"
+      "shape_en": "thick red cylinder, red handle, black curved tube, black base, white-red label"
     },
     {
       "id": "S28",
-      "reference": "MFZ／ABC3 红色 3kg 干粉灭火器.png",
-      "name": "MFZ/ABC3 红色 3kg 干粉灭火器",
+      "reference": "1-24_MFZ／ABC3 红色 3kg 干粉灭火器.png",
+      "name": "1-24 MFZ／ABC3 红色 3kg 干粉灭火器",
       "category": "灭火器",
       "original": "灭火器2.jpg",
       "material": "fire_extinguisher",
@@ -949,12 +949,12 @@
       "length_is_overall": true,
       "evidence_note": "天博 MFZ/ABC3 参考品。成品总高 400 mm，筒体外径 130 mm，筒体高 318 mm。握把、压力表和喷嘴未核实。",
       "status": "external_reference_corrected_2026-11-24",
-      "shape_en": "red cylinder, black handle, short nozzle, yellow safety pin, no long hose"
+      "shape_en": "red cylinder, black handle, short nozzle, small pull ring, no long tube"
     },
     {
       "id": "S29",
-      "reference": "红色 10t 瓶式液压千斤顶.png",
-      "name": "红色 10t 瓶式液压千斤顶",
+      "reference": "1-25_红色 10t 瓶式液压千斤顶.png",
+      "name": "1-25 红色 10t 瓶式液压千斤顶",
       "category": "千斤顶",
       "original": "千斤顶.jpg",
       "material": "painted_steel",
@@ -991,8 +991,8 @@
     },
     {
       "id": "S30",
-      "reference": "绿色 3L 水基灭火器.png",
-      "name": "绿色 3L 水基灭火器",
+      "reference": "1-26_绿色 3L 水基灭火器.png",
+      "name": "1-26 绿色 3L 水基灭火器",
       "category": "灭火器",
       "original": "灭火器1.jpg",
       "material": "fire_extinguisher",
@@ -1023,12 +1023,12 @@
       "length_is_overall": true,
       "evidence_note": "相似 3 L 绿色产品 130×420 mm。握把、软管和压力表未核实。",
       "status": "external_reference_corrected_2026-11-24",
-      "shape_en": "green body and handle, black hose, yellow pin, white label"
+      "shape_en": "green body and handle, black tube, yellow ring, white label"
     },
     {
       "id": "S31",
-      "reference": "蓝色双法兰气液分离罐.png",
-      "name": "蓝色双法兰气液分离罐",
+      "reference": "1-27_蓝色双法兰气液分离罐.png",
+      "name": "1-27 蓝色双法兰气液分离罐",
       "category": "分离过滤器",
       "original": "分离过滤器.jpg",
       "material": "painted_steel",
@@ -1065,8 +1065,8 @@
     },
     {
       "id": "S32",
-      "reference": "蓝色榄菊 600ml 杀虫气雾罐.png",
-      "name": "蓝色榄菊 600ml 杀虫气雾罐",
+      "reference": "1-28_蓝色榄菊 600ml 杀虫气雾罐.png",
+      "name": "1-28 蓝色榄菊 600ml 杀虫气雾罐",
       "category": "杀虫剂罐",
       "original": "杀虫剂罐.jpg",
       "material": "aerosol_can",
@@ -1101,8 +1101,8 @@
     },
     {
       "id": "S33",
-      "reference": "带调压器蓝色便携气瓶.png",
-      "name": "带调压器蓝色便携气瓶",
+      "reference": "1-29_带调压器蓝色便携气瓶.png",
+      "name": "1-29 带调压器蓝色便携气瓶",
       "category": "气瓶",
       "material": "painted_steel",
       "dimensions": {
@@ -1136,8 +1136,8 @@
     },
     {
       "id": "S34",
-      "reference": "深蓝色重型双耳液压油缸.png",
-      "name": "深蓝色重型双耳液压油缸",
+      "reference": "1-30_深蓝色重型双耳液压油缸.png",
+      "name": "1-30 深蓝色重型双耳液压油缸",
       "category": "油缸",
       "original": "油缸.jpg",
       "material": "painted_steel_chrome",
@@ -1179,8 +1179,8 @@
     },
     {
       "id": "S35",
-      "reference": "ASAHI P210 立式带座轴承.png",
-      "name": "ASAHI P210 立式带座轴承",
+      "reference": "1-31_ASAHI P210 立式带座轴承.png",
+      "name": "1-31 ASAHI P210 立式带座轴承",
       "category": "轴承座",
       "original": "a轴承座.jpg",
       "material": "painted_castiron",
@@ -1224,8 +1224,8 @@
     },
     {
       "id": "S36",
-      "reference": "黑色 AERO 短型空气后减震器.png",
-      "name": "黑色 AERO 短型空气后减震器",
+      "reference": "1-32_黑色 AERO 短型空气后减震器.png",
+      "name": "1-32 黑色 AERO 短型空气后减震器",
       "category": "减震器",
       "original": "气压减震器.jpg",
       "material": "air_shock",
@@ -1263,8 +1263,8 @@
     },
     {
       "id": "S37",
-      "reference": "黑色 DNM 长型山地车空气后避震.png",
-      "name": "黑色 DNM 长型山地车空气后避震",
+      "reference": "1-33_黑色 DNM 长型山地车空气后避震.png",
+      "name": "1-33 黑色 DNM 长型山地车空气后避震",
       "category": "减震器",
       "original": "气压减震器1.jpg",
       "material": "air_shock",
@@ -1302,8 +1302,8 @@
     },
     {
       "id": "S38",
-      "reference": "黑蓝弹簧摩托车后减震器（带远端调节件）.png",
-      "name": "黑蓝弹簧摩托车后减震器（带远端调节件）",
+      "reference": "1-34_黑蓝弹簧摩托车后减震器（带远端调节件）.png",
+      "name": "1-34 黑蓝弹簧摩托车后减震器（带远端调节件）",
       "category": "减震器",
       "original": "液压减震器.jpg",
       "material": "mixed_shock",
@@ -1338,7 +1338,2204 @@
       "length_is_overall": false,
       "evidence_note": "带远端调节件的 YSS 相似型号。孔距范围 315–325 mm，采用下限 315 mm。弹簧外径、端到端总长、调节头和软管未核实。",
       "status": "external_reference_corrected_2026-11-24",
-      "shape_en": "blue coil spring, black body, lower fork mount, thin hose to a blue remote adjuster"
+      "shape_en": "blue coil spring, black body, lower fork mount, thin tube to a blue remote adjuster"
+    },
+    {
+      "id": "S39",
+      "reference": "2-01_蓝色法兰浮球疏水阀.jpg",
+      "name": "2-01 蓝色法兰浮球疏水阀",
+      "category": "阀门",
+      "original": "01_蓝色法兰阀门_Y型滤器.jpg",
+      "material": "cast_steel",
+      "dimensions": {
+        "面对面长": 290,
+        "总高": 270,
+        "法兰外径": 160
+      },
+      "reference_axis": "面对面长",
+      "cross": "法兰外径",
+      "primary_range": [
+        290,
+        290
+      ],
+      "parts": {},
+      "features": [
+        "蓝色铸铁鼓形阀体",
+        "两端法兰不在一条直线上",
+        "侧面螺栓盖"
+      ],
+      "exposure": "露出鼓形阀体和一个法兰",
+      "pose": "侧卧，法兰贴住废钢",
+      "forbid": [
+        "画成直通Y型滤网",
+        "画成带手轮的截止阀",
+        "蓝漆保持崭新"
+      ],
+      "evidence_note": "分类名写作Y型滤器。外形是浮球疏水阀，不是直通滤网。口径未读出，取 CS41H-16 DN50：面对面 290 mm、总高 270 mm、法兰外径 160 mm。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": false,
+      "shape_en": "blue cast bulb, two flanges set at an angle, bolted side cover",
+      "prompt_note": "Do: keep the bulb and the two offset flanges, rusted, in the pile's light, near edge only touched. Don't: a Y-strainer, a handwheel, or a pasted photo tile.",
+      "render_scale": 1
+    },
+    {
+      "id": "S40",
+      "reference": "2-02_墨绿液压阀体.jpg",
+      "name": "2-02 墨绿液压阀体",
+      "category": "阀门",
+      "original": "02_墨绿液压阀体_带侧口.jpg",
+      "material": "cast_steel",
+      "dimensions": {
+        "总长": 140,
+        "最大外径": 80
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        140,
+        140
+      ],
+      "parts": {},
+      "features": [
+        "墨绿色短阀体",
+        "侧向油口",
+        "端部六角或螺纹"
+      ],
+      "exposure": "露出阀体和一侧油口",
+      "pose": "横放在小钢件之间",
+      "forbid": [
+        "放大成法兰大阀",
+        "改成灭火器",
+        "绿漆保持整片崭新"
+      ],
+      "evidence_note": "小型液压阀，无铭牌。工作包络按常见螺纹阀体 140×80 mm 设定，不是实测。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "short dark-green valve body, side port, hex end",
+      "prompt_note": "Do: leave the short green valve and its side port in an open gap so the silhouette reads, with the pile's dust and a soft shadow. Don't: hide it under a sheet, skip it, or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S41",
+      "reference": "2-03_锈蚀滚筒轴.jpg",
+      "name": "2-03 锈蚀滚筒轴",
+      "category": "轴件",
+      "original": "03_锈蚀滚筒轴.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "总长": 180,
+        "最大外径": 40
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        180,
+        180
+      ],
+      "parts": {},
+      "features": [
+        "短轴",
+        "中段较粗的辊面",
+        "两端变细"
+      ],
+      "exposure": "露出辊面和一端轴头",
+      "pose": "沿钢缝横放",
+      "forbid": [
+        "画成整根托辊",
+        "轴头脱离辊体"
+      ],
+      "evidence_note": "无标准件号。按短滚筒轴常见包络 180×40 mm 设定。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "short rusty machine axle, thicker middle, thinner ends",
+      "prompt_note": "Do: one stepped axle in a clear gap, fully visible, dusty. Don't: redraw the pile or turn it into a plain pipe.",
+      "render_scale": 1
+    },
+    {
+      "id": "S42",
+      "reference": "2-04_墨绿弯管接头.jpg",
+      "name": "2-04 墨绿弯管接头",
+      "category": "管件",
+      "original": "04_墨绿弯管接头.jpg",
+      "material": "cast_steel",
+      "dimensions": {
+        "总长": 95,
+        "最大外径": 48
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        95,
+        95
+      ],
+      "parts": {},
+      "features": [
+        "墨绿色弯头",
+        "两端管口",
+        "铸造圆弧"
+      ],
+      "exposure": "露出弯头圆弧和一个管口",
+      "pose": "弯头贴在废料上，不悬空",
+      "forbid": [
+        "拉成直管",
+        "画成大型法兰弯头"
+      ],
+      "evidence_note": "小型弯头，口径未读。端面跨度按约 95 mm、管外径 48 mm 设定。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "dark-green cast elbow, two open mouths",
+      "prompt_note": "Do: leave the green elbow in an open gap so the silhouette reads, with the pile's dust and a soft shadow. Don't: hide it under a sheet, skip it, or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S43",
+      "reference": "2-05_厚壁锈蚀短筒.jpg",
+      "name": "2-05 厚壁锈蚀短筒",
+      "category": "筒件",
+      "original": "05_厚壁锈蚀短筒_带侧销.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "总长": 160,
+        "最大外径": 70
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        160,
+        160
+      ],
+      "parts": {},
+      "features": [
+        "厚壁短筒",
+        "侧面短销",
+        "两端开口或破边"
+      ],
+      "exposure": "露出筒壁和侧销",
+      "pose": "横卧",
+      "forbid": [
+        "去掉侧销",
+        "画成灭火器"
+      ],
+      "evidence_note": "非标准件。筒长 160 mm、外径 70 mm 为工作估算。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "short thick rusty pipe, one side ear",
+      "prompt_note": "Do: the thick pipe and its side ear fully visible in a clear gap, dusty, with a soft shadow. Don't: skip it or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S44",
+      "reference": "2-06_短圆柱销.jpg",
+      "name": "2-06 短圆柱销",
+      "category": "销轴",
+      "original": "06_短销钉_圆柱销.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "销长": 50,
+        "销径": 16
+      },
+      "reference_axis": "销长",
+      "cross": "销径",
+      "primary_range": [
+        50,
+        50
+      ],
+      "parts": {},
+      "features": [
+        "短直圆柱",
+        "两端平头",
+        "通体锈蚀"
+      ],
+      "exposure": "露出销身全长的一部分",
+      "pose": "横卡在小钢件缝里",
+      "forbid": [
+        "画成螺栓带六角头",
+        "加长到托辊轴"
+      ],
+      "evidence_note": "无测量。取 GB/T 119 常见圆柱销 16×50 mm 作为工作尺寸。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "short plain steel rod, blunt ends, no head",
+      "prompt_note": "Do: a short blunt rod in an open gap, readable, dusty. Don't: a bolt or an empty pile.",
+      "render_scale": 1
+    },
+    {
+      "id": "S45",
+      "reference": "2-07_小销钉.jpg",
+      "name": "2-07 小销钉",
+      "category": "销轴",
+      "original": "07_小销钉_短杆.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "销长": 40,
+        "销径": 10
+      },
+      "reference_axis": "销长",
+      "cross": "销径",
+      "primary_range": [
+        40,
+        40
+      ],
+      "parts": {},
+      "features": [
+        "更短更细的销",
+        "平头",
+        "锈蚀"
+      ],
+      "exposure": "露出细销身",
+      "pose": "横放，不要竖成针",
+      "forbid": [
+        "画成06号短圆柱销那么粗",
+        "加螺纹"
+      ],
+      "evidence_note": "无测量。取常见小销 10×40 mm。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "shorter plain steel rod, blunt ends, no head",
+      "prompt_note": "Do: one short blunt rod, thinner than the other, fully visible in a gap. Don't: threads or a sharp end.",
+      "render_scale": 1
+    },
+    {
+      "id": "S46",
+      "reference": "2-08_锥销.jpg",
+      "name": "2-08 锥销",
+      "category": "销轴",
+      "original": "08_锥形圆柱销.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "销长": 60,
+        "销径": 12
+      },
+      "reference_axis": "销长",
+      "cross": "销径",
+      "primary_range": [
+        60,
+        60
+      ],
+      "parts": {},
+      "features": [
+        "一头粗一头细",
+        "光滑锥面",
+        "无螺纹"
+      ],
+      "exposure": "露出锥面和粗端",
+      "pose": "沿缝斜放",
+      "forbid": [
+        "画成等径圆柱销",
+        "加六角头"
+      ],
+      "evidence_note": "无测量。取 GB/T 117 常见锥销，大端 12 mm、长 60 mm。销径指大端。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "tapered steel rod, one end thicker, both ends blunt",
+      "prompt_note": "Do: keep the taper readable in an open gap. Don't: a straight rod or a speck too small to see.",
+      "render_scale": 1
+    },
+    {
+      "id": "S47",
+      "reference": "2-09_工业托辊.jpg",
+      "name": "2-09 工业托辊",
+      "category": "托辊",
+      "original": "10_工业托辊_滚筒.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "辊长": 200,
+        "最大外径": 89
+      },
+      "reference_axis": "辊长",
+      "cross": "最大外径",
+      "primary_range": [
+        200,
+        200
+      ],
+      "parts": {},
+      "features": [
+        "短圆筒辊皮",
+        "两端轴承座",
+        "中心通轴"
+      ],
+      "exposure": "露出辊皮和一端轴承座",
+      "pose": "辊轴横放",
+      "forbid": [
+        "画成液压缸",
+        "去掉两端轴头"
+      ],
+      "evidence_note": "DTII 最小常用承载辊为直径 89 mm、辊长 200 mm。实物长短未量，取这一档。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "short conveyor roller, round tube, bearing ends, center axle",
+      "prompt_note": "Do: one conveyor roller, tube and both bearing ends, dusty like the pile. Don't: a hydraulic cylinder, or a pasted floor patch.",
+      "render_scale": 1
+    },
+    {
+      "id": "S48",
+      "reference": "2-10_法兰短接.jpg",
+      "name": "2-10 法兰短接",
+      "category": "管件",
+      "original": "11_法兰管接头_短接.jpg",
+      "material": "cast_steel",
+      "dimensions": {
+        "面对面长": 150,
+        "法兰外径": 165
+      },
+      "reference_axis": "面对面长",
+      "cross": "法兰外径",
+      "primary_range": [
+        150,
+        150
+      ],
+      "parts": {},
+      "features": [
+        "两片圆法兰",
+        "中间短管",
+        "锈蚀螺栓孔"
+      ],
+      "exposure": "露出一片法兰和短管",
+      "pose": "法兰面贴住废钢或侧放",
+      "forbid": [
+        "拉成很长的管子",
+        "改成带手轮的阀门"
+      ],
+      "evidence_note": "口径未读。按 PN16 DN50 法兰外径 165 mm，短接长度取 150 mm。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": false,
+      "shape_en": "two round flanges, short pipe between them, rusty holes",
+      "prompt_note": "Do: leave both flanges and the short pipe in an open gap so the silhouette reads, with the pile's dust and a soft shadow. Don't: hide it under a sheet, skip it, or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S49",
+      "reference": "2-11_锈黄热动力疏水阀.jpg",
+      "name": "2-11 锈黄热动力疏水阀",
+      "category": "阀门",
+      "original": "12_锈黄法兰蒸汽疏水阀.jpg",
+      "material": "cast_steel",
+      "dimensions": {
+        "面对面长": 160,
+        "总高": 110,
+        "法兰外径": 115
+      },
+      "reference_axis": "面对面长",
+      "cross": "法兰外径",
+      "primary_range": [
+        160,
+        160
+      ],
+      "parts": {
+        "阀盖直径": 53
+      },
+      "features": [
+        "小圆盘阀盖",
+        "两端小法兰",
+        "锈黄阀体"
+      ],
+      "exposure": "露出圆阀盖和一个法兰",
+      "pose": "阀盖朝上或侧放，贴住废料",
+      "forbid": [
+        "放大成浮球疏水阀",
+        "加蓝色手轮"
+      ],
+      "evidence_note": "外形符合热动力圆盘疏水阀。取 CS49H DN25：面对面 160 mm、总高 110 mm、法兰外径 115 mm、阀盖约 53 mm。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": false,
+      "shape_en": "small round trap cap, two small flanges, rusted body",
+      "prompt_note": "Do: keep the flat round cap and both small flanges, rusted into the pile. Don't: a bulbous trap, a handwheel, or a sticker edge.",
+      "render_scale": 1
+    },
+    {
+      "id": "S50",
+      "reference": "2-12_铸铁泵壳.jpg",
+      "name": "2-12 铸铁泵壳",
+      "category": "泵",
+      "original": "13_铸铁泵_电机壳.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "产品长": 220,
+        "产品宽": 140,
+        "产品高": 180
+      },
+      "reference_axis": "产品长",
+      "cross": "产品宽",
+      "primary_range": [
+        220,
+        220
+      ],
+      "parts": {},
+      "features": [
+        "铸铁壳体",
+        "底脚",
+        "端部法兰或接线盒"
+      ],
+      "exposure": "露出壳体和一只底脚",
+      "pose": "底脚接触废钢，侧卧也可以",
+      "forbid": [
+        "画成细长液压缸",
+        "壳体变成薄铁皮罐"
+      ],
+      "evidence_note": "无铭牌。按小型铸铁泵/电机壳包络 220×140×180 mm 设定。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "cast housing, feet, end flange",
+      "prompt_note": "Do: the cast body with its feet, chipped and dusty, scrap over one edge. Don't: a thin can or a redrawn pile.",
+      "render_scale": 1
+    },
+    {
+      "id": "S51",
+      "reference": "2-13_深色液压马达.jpg",
+      "name": "2-13 深色液压马达",
+      "category": "液压件",
+      "original": "14_深色液压马达_泵体.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "总长": 170,
+        "最大外径": 90
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        170,
+        170
+      ],
+      "parts": {},
+      "features": [
+        "深色短壳体",
+        "端部安装法兰",
+        "短轴"
+      ],
+      "exposure": "露出壳体和轴端或法兰",
+      "pose": "轴沿缝横放",
+      "forbid": [
+        "轴和壳体分离",
+        "画成气雾罐"
+      ],
+      "evidence_note": "相似小型摆线马达 BM/OMP 包络，总长 170 mm、安装处宽约 90 mm。型号未确认。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": false,
+      "shape_en": "short dark motor body, end flange, short end bar",
+      "prompt_note": "Do: the motor fully visible in a clear gap, same flat light, soft shadow. Don't: a loose end bar, an aerosol can, or a bright rim.",
+      "render_scale": 1
+    },
+    {
+      "id": "S52",
+      "reference": "2-14_蓝白小气瓶.jpg",
+      "name": "2-14 蓝白小气瓶",
+      "category": "气瓶",
+      "original": "15_蓝白圆柱气瓶_罐体.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "总高": 460,
+        "钢瓶外径": 140
+      },
+      "reference_axis": "总高",
+      "cross": "钢瓶外径",
+      "primary_range": [
+        460,
+        460
+      ],
+      "parts": {},
+      "features": [
+        "蓝色瓶身",
+        "白色肩部或底圈",
+        "一端小接口"
+      ],
+      "exposure": "露出蓝瓶身和白色端部之一",
+      "pose": "横卧",
+      "forbid": [
+        "套用40L工业瓶高度",
+        "画成灭火器握把",
+        "整瓶涂成红锈"
+      ],
+      "evidence_note": "钢印未辨认。按常见 4 L 无缝气瓶外径 140 mm、瓶高约 460 mm。总高不是含大型阀门的高度。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": false,
+      "shape_en": "small blue painted tank, white end ring, one small fitting",
+      "prompt_note": "Do: keep the blue body and white ring fully visible, dulled to the pile. Don't: a tall bottle or a bright cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S53",
+      "reference": "2-15_压扁灰色罐.jpg",
+      "name": "2-15 压扁灰色罐",
+      "category": "罐体",
+      "original": "16_灰色液压组件_带轴.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "压扁长": 280,
+        "压扁宽": 200
+      },
+      "reference_axis": "压扁长",
+      "cross": "压扁宽",
+      "primary_range": [
+        280,
+        280
+      ],
+      "parts": {},
+      "features": [
+        "已压扁的灰色壳体",
+        "折叠的金属皮",
+        "残破提手"
+      ],
+      "exposure": "露出折叠的壳面",
+      "pose": "扁平面贴在废钢上",
+      "forbid": [
+        "恢复成圆气瓶",
+        "补回完整阀门"
+      ],
+      "evidence_note": "实物已压扁。尺寸是压扁后包络估算，不是原罐公称尺寸。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "crushed grey folded body, broken handle",
+      "prompt_note": "Do: keep the crushed folds in the pile's light. Don't: inflate it round or leave a pale patch under it.",
+      "render_scale": 1
+    },
+    {
+      "id": "S54",
+      "reference": "2-16_红色干粉灭火器A.jpg",
+      "name": "2-16 红色干粉灭火器A",
+      "category": "灭火器",
+      "original": "17_红色灭火器_A.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 395,
+        "筒体外径": 130
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        395,
+        395
+      ],
+      "parts": {},
+      "features": [
+        "红色筒体",
+        "阀头和压力表",
+        "蓝色旧标签"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 3kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "red extinguisher, valve and gauge, worn blue label, no tube",
+      "prompt_note": "Do: fade the red into the pile, blur the label, touch only the near edge. Don't: add a tube, a new label, or a bright sticker rim.",
+      "render_scale": 1
+    },
+    {
+      "id": "S55",
+      "reference": "2-17_红色瓶式液压千斤顶.jpg",
+      "name": "2-17 红色瓶式液压千斤顶",
+      "category": "千斤顶",
+      "original": "18_红色灭火器_B.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "缩回总高": 230,
+        "底座长": 123,
+        "底座宽": 110
+      },
+      "reference_axis": "缩回总高",
+      "cross": "底座长",
+      "primary_range": [
+        230,
+        230
+      ],
+      "parts": {},
+      "features": [
+        "红色瓶体",
+        "方形底座",
+        "侧向泵和提把",
+        "顶部螺纹口"
+      ],
+      "exposure": "露出瓶体、底座或侧泵之一",
+      "pose": "侧卧，底座或瓶身接触废钢，保持缩回",
+      "forbid": [
+        "画成灭火器",
+        "默认完全顶升",
+        "把提把画成第二件物体"
+      ],
+      "evidence_note": "分类名误作灭火器。外形是瓶式液压千斤顶，铭牌模糊。取常见 10 t 最低高度 230 mm、底座 123×110 mm，与 S29 同一规格档。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "red bottle jack, square base, side pump, carry handle, ram down",
+      "prompt_note": "Do: keep it retracted and rusty, base in the scrap, same flat light. Don't: an extinguisher, an extended ram, or a floating jack.",
+      "render_scale": 1
+    },
+    {
+      "id": "S56",
+      "reference": "2-18_锈色液压泵壳.jpg",
+      "name": "2-18 锈色液压泵壳",
+      "category": "泵",
+      "original": "19_锈色液压泵_壳体.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "总长": 140,
+        "最大外径": 90
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        140,
+        140
+      ],
+      "parts": {},
+      "features": [
+        "锈色短壳体",
+        "端部圆口",
+        "侧面凸台"
+      ],
+      "exposure": "露出壳体和圆口",
+      "pose": "横放",
+      "forbid": [
+        "画成完整电机",
+        "壳体变薄"
+      ],
+      "evidence_note": "无铭牌。短泵壳包络 140×90 mm。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "short rusty pump housing, round port, side boss",
+      "prompt_note": "Do: leave the rusty pump housing in an open gap so the silhouette reads, with the pile's dust and a soft shadow. Don't: hide it under a sheet, skip it, or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S57",
+      "reference": "2-19_蓝黄发泡剂罐.jpg",
+      "name": "2-19 蓝黄发泡剂罐",
+      "category": "气雾罐",
+      "original": "20_蓝黄圆柱罐.jpg",
+      "material": "aerosol_can",
+      "dimensions": {
+        "含嘴总高": 320,
+        "罐体外径": 65
+      },
+      "reference_axis": "含嘴总高",
+      "cross": "罐体外径",
+      "primary_range": [
+        320,
+        320
+      ],
+      "parts": {},
+      "features": [
+        "细长蓝黄标签罐",
+        "黑色塑料嘴",
+        "内凹金属底"
+      ],
+      "exposure": "露出标签段和嘴或罐底之一",
+      "pose": "横卧在细钢缝里",
+      "forbid": [
+        "画成灭火器",
+        "塑料嘴生锈",
+        "改成短油漆罐"
+      ],
+      "evidence_note": "外形是聚氨酯发泡剂罐。相似 750 ml 罐径 65 mm，含嘴高度取 320 mm。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "long blue-yellow can, black plastic nozzle, recessed base",
+      "prompt_note": "Do: the long can in a gap, label faded, nozzle only dusty. Don't: hide it, rust the nozzle, or turn it into an extinguisher.",
+      "render_scale": 1
+    },
+    {
+      "id": "S58",
+      "reference": "2-20_红色小型干粉灭火器.jpg",
+      "name": "2-20 红色小型干粉灭火器",
+      "category": "灭火器",
+      "original": "21_红色小型灭火器.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 318,
+        "筒体外径": 85
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        318,
+        318
+      ],
+      "parts": {},
+      "features": [
+        "较小的红色筒",
+        "黄色旧标签",
+        "阀头"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 1kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "small red canister, yellow worn label, top valve, no tube",
+      "prompt_note": "Do: keep it small, dull, and fully visible in a clear gap, valve readable. Don't: a large body, a tube, or a bright rim.",
+      "render_scale": 1
+    },
+    {
+      "id": "S59",
+      "reference": "2-21_红色方形金属盒.jpg",
+      "name": "2-21 红色方形金属盒",
+      "category": "壳体",
+      "original": "22_红色方形金属盒_壳体.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "边长": 150,
+        "总高": 80
+      },
+      "reference_axis": "边长",
+      "cross": "总高",
+      "primary_range": [
+        150,
+        150
+      ],
+      "parts": {},
+      "features": [
+        "红色方形铁盒",
+        "带圆钮的盖",
+        "侧面凸字"
+      ],
+      "exposure": "露出盖面或红侧面",
+      "pose": "盖朝上或侧躺，底面接触废料",
+      "forbid": [
+        "画成圆罐",
+        "盒盖分离成第二件"
+      ],
+      "evidence_note": "无型号。方形盒边长 150 mm、高 80 mm 为工作估算。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "red square tin, lid with a round knob",
+      "prompt_note": "Do: leave the square tin, lid still on in an open gap so the silhouette reads, with the pile's dust and a soft shadow. Don't: hide it under a sheet, skip it, or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S60",
+      "reference": "2-22_法兰圆柱泵体.jpg",
+      "name": "2-22 法兰圆柱泵体",
+      "category": "泵",
+      "original": "23_法兰圆柱电机_泵体.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "总长": 250,
+        "法兰外径": 140
+      },
+      "reference_axis": "总长",
+      "cross": "法兰外径",
+      "primary_range": [
+        250,
+        250
+      ],
+      "parts": {},
+      "features": [
+        "圆柱壳体",
+        "端部法兰",
+        "底脚"
+      ],
+      "exposure": "露出圆柱段和法兰或底脚",
+      "pose": "轴线横放，底脚可被挡住",
+      "forbid": [
+        "去掉法兰",
+        "画成气瓶"
+      ],
+      "evidence_note": "无铭牌。带法兰的圆柱泵体按总长 250 mm、法兰外径 140 mm 设定。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "cylindrical cast body, end flange, feet",
+      "prompt_note": "Do: change only this part and keep the surrounding scrap still. Don't: redraw the pile or substitute a generic plate or pipe. Match the cylinder, flange, and feet.",
+      "render_scale": 1
+    },
+    {
+      "id": "S61",
+      "reference": "2-23_小型圆端盖.jpg",
+      "name": "2-23 小型圆端盖",
+      "category": "端盖",
+      "original": "24_小型圆帽_端盖件.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "总高": 40,
+        "最大外径": 70
+      },
+      "reference_axis": "最大外径",
+      "cross": "总高",
+      "primary_range": [
+        70,
+        70
+      ],
+      "parts": {},
+      "features": [
+        "小圆帽",
+        "短裙边",
+        "顶部封闭"
+      ],
+      "exposure": "露出圆顶和裙边",
+      "pose": "扣在废料上或侧放",
+      "forbid": [
+        "放大成气瓶封头",
+        "画成螺栓"
+      ],
+      "evidence_note": "小端盖。外径 70 mm、高 40 mm 为估算。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "small domed cap, short skirt",
+      "prompt_note": "Do: leave the small domed cap in an open gap so the silhouette reads, with the pile's dust and a soft shadow. Don't: hide it under a sheet, skip it, or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S62",
+      "reference": "2-24_中型液压缸.jpg",
+      "name": "2-24 中型液压缸",
+      "category": "液压缸",
+      "original": "25_液压缸_活塞杆组件B.jpg",
+      "material": "painted_steel_chrome",
+      "dimensions": {
+        "缩回含两耳总长": 360,
+        "缸筒外径": 63
+      },
+      "reference_axis": "缩回含两耳总长",
+      "cross": "缸筒外径",
+      "primary_range": [
+        360,
+        360
+      ],
+      "parts": {},
+      "features": [
+        "缸筒",
+        "外伸活塞杆",
+        "安装端"
+      ],
+      "exposure": "露出缸筒一段和杆或一个安装端",
+      "pose": "缩回状态横放",
+      "forbid": [
+        "画成带弹簧的减震器",
+        "杆和缸筒断开",
+        "活塞杆整根涂成橙锈"
+      ],
+      "evidence_note": "无铭牌。按中小型油缸缩回总长 360 mm、缸筒外径 63 mm 设定，保持照片里的缩回比例。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "medium barrel, short oiled rod, mounting end, retracted",
+      "prompt_note": "Do: change only the cylinder and keep the scrap still. Don't: a coil spring, a mirror rod, or a redrawn pile.",
+      "render_scale": 1
+    },
+    {
+      "id": "S63",
+      "reference": "2-25_六角轴液压马达.jpg",
+      "name": "2-25 六角轴液压马达",
+      "category": "液压件",
+      "original": "26_深色液压马达_六角轴.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "总长": 150,
+        "最大外径": 80
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        150,
+        150
+      ],
+      "parts": {},
+      "features": [
+        "深色短壳体",
+        "六角输出轴",
+        "安装法兰"
+      ],
+      "exposure": "露出壳体和六角轴",
+      "pose": "轴沿缝横放",
+      "forbid": [
+        "六角轴脱离壳体",
+        "画成普通圆轴马达"
+      ],
+      "evidence_note": "相似小型摆线马达，总长 150 mm、法兰处约 80 mm。六角轴是身份特征。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": false,
+      "shape_en": "dark motor body, hex end bar, mounting flange",
+      "prompt_note": "Do: leave the motor with its hex end bar fully visible in an open gap, dusty, with a soft shadow. Don't: skip it or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S64",
+      "reference": "2-26_灰色法兰泵体.jpg",
+      "name": "2-26 灰色法兰泵体",
+      "category": "泵",
+      "original": "27_灰色泵体_法兰电机座.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "总长": 200,
+        "法兰外径": 120
+      },
+      "reference_axis": "总长",
+      "cross": "法兰外径",
+      "primary_range": [
+        200,
+        200
+      ],
+      "parts": {},
+      "features": [
+        "灰色圆泵体",
+        "端部法兰",
+        "残留红漆"
+      ],
+      "exposure": "露出圆泵体和法兰",
+      "pose": "侧放",
+      "forbid": [
+        "画成灭火器",
+        "法兰消失"
+      ],
+      "evidence_note": "无铭牌。圆泵体总长 200 mm、法兰外径 120 mm。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "grey round pump, end flange, dull red chips",
+      "prompt_note": "Do: leave the grey pump and its flange in an open gap so the silhouette reads, with the pile's dust and a soft shadow. Don't: hide it under a sheet, skip it, or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S65",
+      "reference": "2-27_锈色铸铁壶铃.jpg",
+      "name": "2-27 锈色铸铁壶铃",
+      "category": "壶铃",
+      "original": "28_锈色壶铃.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "总高": 241,
+        "产品宽": 198
+      },
+      "reference_axis": "总高",
+      "cross": "产品宽",
+      "primary_range": [
+        241,
+        241
+      ],
+      "parts": {
+        "柄径": 38
+      },
+      "features": [
+        "铸铁圆球",
+        "封闭提手",
+        "表面锈蚀"
+      ],
+      "exposure": "露出球身和提手",
+      "pose": "球底落在废钢上，提手朝上或侧倒",
+      "forbid": [
+        "画成哑铃",
+        "提手断开",
+        "改成铅球"
+      ],
+      "evidence_note": "重量未称。铸铁壶铃 16 kg 公开外形：高 241 mm、宽 198 mm、柄径 38 mm。16–32 kg 宽度接近，高度取 16 kg。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "rusty cast weight, closed loop handle, one piece",
+      "prompt_note": "Do: weight and handle as one piece, fully visible, rusty, with a soft shadow. Don't: a dumbbell, a loose handle, or a bright cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S66",
+      "reference": "2-28_金属铅球.jpg",
+      "name": "2-28 金属铅球",
+      "category": "球体",
+      "original": "29_金属圆球_铅球状.jpg",
+      "material": "cast_steel",
+      "dimensions": {
+        "直径": 120
+      },
+      "reference_axis": "直径",
+      "cross": "直径",
+      "primary_range": [
+        120,
+        120
+      ],
+      "parts": {},
+      "features": [
+        "光滑金属圆球",
+        "无提手",
+        "表面磨蚀"
+      ],
+      "exposure": "露出完整球面的一部分",
+      "pose": "停在废钢凹处，不悬浮",
+      "forbid": [
+        "加提手变成壶铃",
+        "压扁",
+        "画成空心罐"
+      ],
+      "evidence_note": "GB/T 23161 成年男子比赛铅球直径 110–130 mm，工作值取中值 120 mm。不是称重结果。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "dull round iron weight, one smooth ball, no handle",
+      "prompt_note": "Do: one dull exercise ball resting in the pile, same dust as the scrap. Don't: a handle, or a floating ball.",
+      "render_scale": 1
+    },
+    {
+      "id": "S67",
+      "reference": "2-29_T形底板小气缸.jpg",
+      "name": "2-29 T形底板小气缸",
+      "category": "气缸",
+      "original": "31_T形安装支架_气缸组件.jpg",
+      "material": "aluminium_steel",
+      "dimensions": {
+        "底板边长": 200,
+        "最大外径": 40
+      },
+      "reference_axis": "底板边长",
+      "cross": "最大外径",
+      "primary_range": [
+        200,
+        200
+      ],
+      "parts": {},
+      "features": [
+        "方形安装板",
+        "板中心小气缸",
+        "外伸短杆"
+      ],
+      "exposure": "露出安装板和一个气缸",
+      "pose": "板面贴住废钢或侧放，杆不单独悬浮",
+      "forbid": [
+        "只画气缸丢掉底板",
+        "底板放大成机器底座"
+      ],
+      "evidence_note": "无铭牌。底板边长按 200 mm、小缸外径 40 mm 设定。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "square plate, small cylinder at the center, short rod",
+      "prompt_note": "Do: add only the plate with its small cylinder, scrap still. Don't: redraw the pile or drop the plate.",
+      "render_scale": 1
+    },
+    {
+      "id": "S68",
+      "reference": "2-30_短液压缸.jpg",
+      "name": "2-30 短液压缸",
+      "category": "液压缸",
+      "original": "32_液压活塞缸_短缸.jpg",
+      "material": "painted_steel_chrome",
+      "dimensions": {
+        "缩回含两耳总长": 160,
+        "缸筒外径": 55
+      },
+      "reference_axis": "缩回含两耳总长",
+      "cross": "缸筒外径",
+      "primary_range": [
+        160,
+        160
+      ],
+      "parts": {},
+      "features": [
+        "很短的缸",
+        "短活塞杆",
+        "安装端"
+      ],
+      "exposure": "露出短缸筒和杆端",
+      "pose": "缩回，横放",
+      "forbid": [
+        "拉成细长缸",
+        "杆脱离缸筒"
+      ],
+      "evidence_note": "短缸。缩回总长 160 mm、缸筒外径 55 mm 为估算。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "very short barrel, short rod, retracted",
+      "prompt_note": "Do: leave the short cylinder, not stretched in an open gap so the silhouette reads, with the pile's dust and a soft shadow. Don't: hide it under a sheet, skip it, or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S69",
+      "reference": "2-31_小型深色泵体.jpg",
+      "name": "2-31 小型深色泵体",
+      "category": "泵",
+      "original": "33_深色泵_阀体B.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "总长": 120,
+        "最大外径": 70
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        120,
+        120
+      ],
+      "parts": {},
+      "features": [
+        "深色小壳体",
+        "圆端盖",
+        "短接口"
+      ],
+      "exposure": "露出壳体和端盖",
+      "pose": "侧放",
+      "forbid": [
+        "放大成电机",
+        "画成气瓶"
+      ],
+      "evidence_note": "无铭牌。小泵体 120×70 mm。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "small dark housing, round end cap",
+      "prompt_note": "Do: leave the small dark housing in an open gap so the silhouette reads, with the pile's dust and a soft shadow. Don't: hide it under a sheet, skip it, or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S70",
+      "reference": "2-32_带线深色泵体.jpg",
+      "name": "2-32 带线深色泵体",
+      "category": "泵",
+      "original": "34_深色泵_阀体C.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "总长": 180,
+        "最大外径": 70
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        180,
+        180
+      ],
+      "parts": {},
+      "features": [
+        "深色细长壳体",
+        "引出的导线",
+        "端部接口"
+      ],
+      "exposure": "露出壳体，导线可被挡住",
+      "pose": "横放，导线贴着废料",
+      "forbid": [
+        "导线画成第二件金属杆",
+        "导线生锈"
+      ],
+      "evidence_note": "无铭牌。带线泵体总长 180 mm、外径 70 mm。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "dark slim body, limp wire, end port",
+      "prompt_note": "Do: keep the wire limp and dusty, body in the pile's light. Don't: turn the wire into a rod or a sticker edge.",
+      "render_scale": 1
+    },
+    {
+      "id": "S71",
+      "reference": "2-33_矩形液压阀块.jpg",
+      "name": "2-33 矩形液压阀块",
+      "category": "阀门",
+      "original": "35_矩形阀块_歧管.jpg",
+      "material": "cast_steel",
+      "dimensions": {
+        "阀块长": 120,
+        "阀块宽": 80,
+        "阀块高": 70
+      },
+      "reference_axis": "阀块长",
+      "cross": "阀块宽",
+      "primary_range": [
+        120,
+        120
+      ],
+      "parts": {},
+      "features": [
+        "矩形钢块",
+        "多面孔口",
+        "表面油泥"
+      ],
+      "exposure": "露出一个面和孔口",
+      "pose": "一个大面贴住废钢",
+      "forbid": [
+        "画成圆阀",
+        "孔口变成装饰"
+      ],
+      "evidence_note": "阀块尺寸 120×80×70 mm 为估算。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "rectangular steel block, port holes",
+      "prompt_note": "Do: leave the rectangular block in an open gap so the silhouette reads, with the pile's dust and a soft shadow. Don't: hide it under a sheet, skip it, or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S72",
+      "reference": "2-34_红色干粉灭火器C.jpg",
+      "name": "2-34 红色干粉灭火器C",
+      "category": "灭火器",
+      "original": "36_红色灭火器_C.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 395,
+        "筒体外径": 130
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        395,
+        395
+      ],
+      "parts": {},
+      "features": [
+        "红色筒体",
+        "阀头或提把",
+        "旧标签残块"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 3kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "red canister, top valve, worn label, no tube",
+      "prompt_note": "Do: the canister fully visible, same flat light, soft shadow. Keep the valve and leave the tube off.",
+      "render_scale": 1
+    },
+    {
+      "id": "S73",
+      "reference": "2-35_蓝色细长液压缸.jpg",
+      "name": "2-35 蓝色细长液压缸",
+      "category": "液压缸",
+      "original": "37_蓝色细长液压缸.jpg",
+      "material": "painted_steel_chrome",
+      "dimensions": {
+        "缩回含两耳总长": 520,
+        "缸筒外径": 60
+      },
+      "reference_axis": "缩回含两耳总长",
+      "cross": "缸筒外径",
+      "primary_range": [
+        520,
+        520
+      ],
+      "parts": {},
+      "features": [
+        "蓝色细长缸筒",
+        "一端外伸杆",
+        "安装耳或接头"
+      ],
+      "exposure": "露出蓝缸筒一段和杆端",
+      "pose": "缩回，沿钢缝横放",
+      "forbid": [
+        "改成黑色喷雾罐",
+        "杆断开",
+        "蓝漆保持整片崭新"
+      ],
+      "evidence_note": "无铭牌。细长蓝缸按缩回总长 520 mm、缸筒外径 60 mm 设定。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "long slim blue barrel, rod at one end",
+      "prompt_note": "Do: dull blue chips, oiled rod, near edge only touched. Don't: a spray can, a mirror rod, or a bright outline.",
+      "render_scale": 1
+    },
+    {
+      "id": "S74",
+      "reference": "2-36_长液压执行器.jpg",
+      "name": "2-36 长液压执行器",
+      "category": "液压缸",
+      "original": "38_液压执行器_长缸B.jpg",
+      "material": "painted_steel_chrome",
+      "dimensions": {
+        "缩回含两耳总长": 480,
+        "缸筒外径": 55
+      },
+      "reference_axis": "缩回含两耳总长",
+      "cross": "缸筒外径",
+      "primary_range": [
+        480,
+        480
+      ],
+      "parts": {},
+      "features": [
+        "长缸筒",
+        "耳环",
+        "侧向接头"
+      ],
+      "exposure": "露出缸筒和一个耳环",
+      "pose": "横放，耳环与缸连成一件",
+      "forbid": [
+        "画成减震器弹簧",
+        "耳环脱落"
+      ],
+      "evidence_note": "无铭牌。长执行器缩回总长 480 mm、缸筒外径 55 mm。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "long barrel, end eye, side port, retracted",
+      "prompt_note": "Do: use the pile's flat light, let scrap touch only the near edge, and add a soft shadow. Don't: a bright rim, a pale floor rectangle, or a showroom surface. Keep the eye on the barrel.",
+      "render_scale": 1
+    },
+    {
+      "id": "S75",
+      "reference": "2-37_黄色卧式储气罐.jpg",
+      "name": "2-37 黄色卧式储气罐",
+      "category": "储罐",
+      "original": "39_黄色液压油箱_带附件.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "总长": 450,
+        "筒体外径": 200
+      },
+      "reference_axis": "总长",
+      "cross": "筒体外径",
+      "primary_range": [
+        450,
+        450
+      ],
+      "parts": {},
+      "features": [
+        "黄色卧式筒",
+        "支脚",
+        "压力表和弯管提手"
+      ],
+      "exposure": "露出筒身和表或支脚之一",
+      "pose": "筒身横放在支脚上，提手跟随主体",
+      "forbid": [
+        "提手画成第二件",
+        "画成灭火器",
+        "黄漆保持崭新"
+      ],
+      "evidence_note": "无铭牌。按小型空压机储气罐筒长 450 mm、筒径 200 mm 设定。弯管不另计总长。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": false,
+      "shape_en": "yellow horizontal tank, feet, gauge, bent tube",
+      "prompt_note": "Do: yellow only as dull chips, gauge and tube attached, whole tank visible, soft shadow. Don't: a second object for the tube or a bright yellow sticker.",
+      "render_scale": 1
+    },
+    {
+      "id": "S76",
+      "reference": "2-38_白灰小型钢瓶.jpg",
+      "name": "2-38 白灰小型钢瓶",
+      "category": "气瓶",
+      "original": "40_白灰压力罐_B.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "总高": 305,
+        "钢瓶外径": 204
+      },
+      "reference_axis": "总高",
+      "cross": "钢瓶外径",
+      "primary_range": [
+        305,
+        305
+      ],
+      "parts": {},
+      "features": [
+        "矮胖筒体",
+        "一端瓶口",
+        "焊缝和环带"
+      ],
+      "exposure": "露出筒身和瓶口",
+      "pose": "横卧",
+      "forbid": [
+        "套用15kg家用液化气瓶",
+        "补一个完整角阀",
+        "画成细长工业瓶"
+      ],
+      "evidence_note": "阀已不在。矮胖比例接近 YSP4.7：瓶高 305 mm，外径约 204 mm（表列内径 200 mm）。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": false,
+      "shape_en": "short stout grey cylinder, open neck, girth weld, no valve",
+      "prompt_note": "Do: keep the open neck and the short body, dusty like the pile. Don't: add a valve or a hard bright rim.",
+      "render_scale": 1
+    },
+    {
+      "id": "S77",
+      "reference": "2-39_红色干粉灭火器D.jpg",
+      "name": "2-39 红色干粉灭火器D",
+      "category": "灭火器",
+      "original": "41_红色灭火器_D.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 395,
+        "筒体外径": 130
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        395,
+        395
+      ],
+      "parts": {},
+      "features": [
+        "锈蚀红色筒",
+        "阀头仍在",
+        "标签几乎磨掉"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 3kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "rust-eaten red canister, top valve still on, no tube",
+      "prompt_note": "Do: rust most of the body and keep the valve, whole canister visible. Don't: a new label, a tube, or a cutout rim.",
+      "render_scale": 1
+    },
+    {
+      "id": "S78",
+      "reference": "2-40_黑色厚壁短筒.jpg",
+      "name": "2-40 黑色厚壁短筒",
+      "category": "筒件",
+      "original": "42_黑色圆柱罐.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "总长": 180,
+        "最大外径": 90
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        180,
+        180
+      ],
+      "parts": {},
+      "features": [
+        "黑色厚壁短筒",
+        "一端开口",
+        "表面凹陷"
+      ],
+      "exposure": "露出筒壁和开口",
+      "pose": "横放",
+      "forbid": [
+        "补成封闭气瓶",
+        "画成托辊轴承座"
+      ],
+      "evidence_note": "非标准短筒。长 180 mm、外径 90 mm 为估算，保留开口和凹痕。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "short thick black pipe, one open end, dents",
+      "prompt_note": "Do: the dented open pipe fully visible in a clear gap, dusty, with a soft shadow. Don't: skip it or paste a hard cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S79",
+      "reference": "2-41_红色干粉灭火器E.jpg",
+      "name": "2-41 红色干粉灭火器E",
+      "category": "灭火器",
+      "original": "43_红色灭火器_E.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 495,
+        "筒体外径": 130
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        495,
+        495
+      ],
+      "parts": {},
+      "features": [
+        "红色筒体",
+        "提把",
+        "橡胶软管"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 4kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "worn red fire extinguisher, top handle, limp dusty tube, faded label",
+      "prompt_note": "Do: one worn extinguisher, tube limp and only dusty, colors dulled into the pile. Don't: spray, smoke, or a bright rim.",
+      "render_scale": 1
+    },
+    {
+      "id": "S80",
+      "reference": "2-42_红色干粉灭火器F.jpg",
+      "name": "2-42 红色干粉灭火器F",
+      "category": "灭火器",
+      "original": "44_红色灭火器_F.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 495,
+        "筒体外径": 130
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        495,
+        495
+      ],
+      "parts": {},
+      "features": [
+        "红色筒体",
+        "阀头",
+        "橡胶软管"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 4kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "worn red canister, top valve, limp dusty tube",
+      "prompt_note": "Do: valve and tube stay on, red dulled, whole canister visible. Don't: a sticker edge.",
+      "render_scale": 1
+    },
+    {
+      "id": "S81",
+      "reference": "2-43_红色干粉灭火器G.jpg",
+      "name": "2-43 红色干粉灭火器G",
+      "category": "灭火器",
+      "original": "45_红色灭火器_G.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 495,
+        "筒体外径": 130
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        495,
+        495
+      ],
+      "parts": {},
+      "features": [
+        "红色筒体",
+        "压力表",
+        "橡胶软管"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 4kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "red extinguisher, gauge, limp dusty tube, worn label",
+      "prompt_note": "Do: use the pile's flat light, let scrap touch only the near edge, and add a soft shadow. Don't: a bright rim, a pale floor rectangle, or a showroom surface. Keep the gauge and the limp tube.",
+      "render_scale": 1
+    },
+    {
+      "id": "S82",
+      "reference": "2-44_红色干粉灭火器H.jpg",
+      "name": "2-44 红色干粉灭火器H",
+      "category": "灭火器",
+      "original": "46_红色灭火器_H.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 495,
+        "筒体外径": 130
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        495,
+        495
+      ],
+      "parts": {},
+      "features": [
+        "红色筒体",
+        "阀头",
+        "橡胶软管"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 4kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "red canister, top valve, limp dusty tube",
+      "prompt_note": "Do: same flat light, soft shadow, whole canister visible. Keep the tube on the valve.",
+      "render_scale": 1
+    },
+    {
+      "id": "S83",
+      "reference": "2-45_红色干粉灭火器I.jpg",
+      "name": "2-45 红色干粉灭火器I",
+      "category": "灭火器",
+      "original": "47_红色灭火器_I.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 318,
+        "筒体外径": 85
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        318,
+        318
+      ],
+      "parts": {},
+      "features": [
+        "较小的红色筒",
+        "阀头",
+        "无软管"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 1kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "small faded red extinguisher, valve, no tube",
+      "prompt_note": "Do: keep it small and dull in the pile's light. Don't: a large body, a tube, or a bright rim.",
+      "render_scale": 1
+    },
+    {
+      "id": "S84",
+      "reference": "2-46_红色干粉灭火器J.jpg",
+      "name": "2-46 红色干粉灭火器J",
+      "category": "灭火器",
+      "original": "48_红色灭火器_J.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 495,
+        "筒体外径": 130
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        495,
+        495
+      ],
+      "parts": {},
+      "features": [
+        "红色筒体",
+        "提把",
+        "橡胶软管"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 4kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "worn red fire extinguisher, top handle, limp dusty tube",
+      "prompt_note": "Do: handle and tube attached, red faded into the scrap. Don't: spray, or a hard outline.",
+      "render_scale": 1
+    },
+    {
+      "id": "S85",
+      "reference": "2-47_红色干粉灭火器破损筒.jpg",
+      "name": "2-47 红色干粉灭火器破损筒",
+      "category": "灭火器",
+      "original": "49_红色灭火器_破损壳体.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "含阀总高": 495,
+        "筒体外径": 130
+      },
+      "reference_axis": "含阀总高",
+      "cross": "筒体外径",
+      "primary_range": [
+        495,
+        495
+      ],
+      "parts": {},
+      "features": [
+        "破损红色筒",
+        "凹陷",
+        "仍连着软管"
+      ],
+      "exposure": "露出筒身一段和阀头或底部之一",
+      "pose": "横卧在钢件缝隙里，软管若有则贴着废料弯曲",
+      "forbid": [
+        "画成气瓶或千斤顶",
+        "塑料软管生锈",
+        "新增喷射烟雾"
+      ],
+      "evidence_note": "按 4kg 手提式干粉灭火器。铭牌充装量未读出。无喷射软管的按手提式干粉 1kg/3kg 档，有软管的按 4kg 档。总高和外径取江苏快达公开表：1kg 为 318×85，3kg 为 395×130，4kg 为 495×130。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "dented red extinguisher, crushed side, limp dusty tube",
+      "prompt_note": "Do: keep the dents and the limp tube, same light as the pile. Don't: repair it or leave a cutout rim.",
+      "render_scale": 1
+    },
+    {
+      "id": "S86",
+      "reference": "2-48_锈蚀干粉灭火器筒体.jpg",
+      "name": "2-48 锈蚀干粉灭火器筒体",
+      "category": "灭火器",
+      "original": "50_重度锈蚀圆柱罐.jpg",
+      "material": "fire_extinguisher",
+      "dimensions": {
+        "筒体高度": 422,
+        "筒体外径": 130
+      },
+      "reference_axis": "筒体高度",
+      "cross": "筒体外径",
+      "primary_range": [
+        422,
+        422
+      ],
+      "parts": {},
+      "features": [
+        "红漆几乎锈没的直筒",
+        "无阀头",
+        "一端小凸台"
+      ],
+      "exposure": "露出锈筒和一端",
+      "pose": "横卧",
+      "forbid": [
+        "补上握把和软管",
+        "套用含阀总高",
+        "画成工业长气瓶"
+      ],
+      "evidence_note": "阀头已不在。按 4 kg 干粉筒体，快达瓶高 422 mm、外径 130 mm，不是含阀总高 495 mm。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "empty rusty canister body, paint almost gone, small end boss, no valve",
+      "prompt_note": "Do: a plain rusty canister in a clear gap, no top fittings, fully visible. Don't: add a handle or a tube.",
+      "render_scale": 1
+    },
+    {
+      "id": "S87",
+      "reference": "2-49_废钢剪切头.jpg",
+      "name": "2-49 废钢剪切头",
+      "category": "机械",
+      "original": "51_大型机械总成_蓝架内.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "剪切头长": 700,
+        "剪切头宽": 450,
+        "产品高": 500
+      },
+      "reference_axis": "剪切头长",
+      "cross": "剪切头宽",
+      "primary_range": [
+        700,
+        700
+      ],
+      "parts": {},
+      "features": [
+        "厚重铸钢刀架",
+        "上下刀口",
+        "长螺栓和销轴"
+      ],
+      "exposure": "露出刀口和一段刀架",
+      "pose": "底座落在废钢上",
+      "forbid": [
+        "画成整台带电机的剪床",
+        "把背景壶铃和蓝架画进来"
+      ],
+      "evidence_note": "未实测，背景壶铃未做标定。按小型废钢剪切头 700×450×500 mm 设定。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "heavy cutter head, upper and lower jaws, long bolts",
+      "prompt_note": "Do: only the cutter head, jaws readable, rusty, scrap touching one edge. Don't: the blue rack or a flat mystery plate.",
+      "render_scale": 1
+    },
+    {
+      "id": "S88",
+      "reference": "2-50_银色阶梯轴.jpg",
+      "name": "2-50 银色阶梯轴",
+      "category": "轴件",
+      "original": "53_银色阶梯轴_销轴.jpg",
+      "material": "stainless_steel",
+      "dimensions": {
+        "总长": 160,
+        "最大外径": 40
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        160,
+        160
+      ],
+      "parts": {},
+      "features": [
+        "银色阶梯轴",
+        "几段不同直径",
+        "一端中心孔"
+      ],
+      "exposure": "露出两段不同直径",
+      "pose": "横放",
+      "forbid": [
+        "涂成均匀红锈",
+        "画成锈蚀销钉"
+      ],
+      "evidence_note": "阶梯轴无图号。总长 160 mm、最大直径 40 mm 为估算。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "silver stepped bar, several diameters, center hole",
+      "prompt_note": "Do: keep the steps, shine dulled with oil, whole bar visible, scrap still. Don't: solid red rust or a redrawn pile.",
+      "render_scale": 1
+    },
+    {
+      "id": "S89",
+      "reference": "2-51_深色叉架铸件.jpg",
+      "name": "2-51 深色叉架铸件",
+      "category": "液压件",
+      "original": "54_深色铸件壳体.jpg",
+      "material": "painted_castiron",
+      "dimensions": {
+        "总长": 280,
+        "最大外径": 100
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        280,
+        280
+      ],
+      "parts": {},
+      "features": [
+        "深色圆筒",
+        "端部叉架",
+        "齿形或花键端"
+      ],
+      "exposure": "露出圆筒和叉架",
+      "pose": "横放，叉架连着主体",
+      "forbid": [
+        "叉架分离",
+        "画成普通光轴"
+      ],
+      "evidence_note": "无铭牌。叉架铸件总长 280 mm、筒径 100 mm。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "dark cast round body held in a fork, gear teeth at one end",
+      "prompt_note": "Do: change only this part and keep the surrounding scrap still. Match the fork and the gear teeth. The part stays fully visible.",
+      "render_scale": 1
+    },
+    {
+      "id": "S90",
+      "reference": "2-52_双耳环液压缸.jpg",
+      "name": "2-52 双耳环液压缸",
+      "category": "液压缸",
+      "original": "55_长液压缸_双耳环.jpg",
+      "material": "painted_steel_chrome",
+      "dimensions": {
+        "缩回含两耳总长": 420,
+        "缸筒外径": 80
+      },
+      "reference_axis": "缩回含两耳总长",
+      "cross": "缸筒外径",
+      "primary_range": [
+        420,
+        420
+      ],
+      "parts": {},
+      "features": [
+        "两端耳环",
+        "较粗缸筒",
+        "可见活塞杆"
+      ],
+      "exposure": "露出缸筒和一个耳环",
+      "pose": "缩回，横放",
+      "forbid": [
+        "只留一个耳环",
+        "画成拉杆气缸的方端盖"
+      ],
+      "evidence_note": "无铭牌。双耳缸缩回总长 420 mm、缸筒外径 80 mm。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "thick barrel, eyes at both ends, oiled rod",
+      "prompt_note": "Do: use the pile's flat light, let scrap touch only the near edge, and add a soft shadow. Don't: a bright rim, a pale floor rectangle, or a showroom surface. Keep both eyes.",
+      "render_scale": 1
+    },
+    {
+      "id": "S91",
+      "reference": "2-53_绿蓝喷雾罐.jpg",
+      "name": "2-53 绿蓝喷雾罐",
+      "category": "气雾罐",
+      "original": "56_双色喷雾罐_成对.jpg",
+      "material": "aerosol_can",
+      "dimensions": {
+        "含嘴总高": 260,
+        "罐体外径": 65
+      },
+      "reference_axis": "含嘴总高",
+      "cross": "罐体外径",
+      "primary_range": [
+        260,
+        260
+      ],
+      "parts": {},
+      "features": [
+        "绿或蓝的细长喷雾罐",
+        "金属喷嘴",
+        "内凹罐底"
+      ],
+      "exposure": "露出一只罐的罐身和喷嘴",
+      "pose": "单只横卧",
+      "forbid": [
+        "并排生成两只",
+        "画成灭火器",
+        "塑料件生锈"
+      ],
+      "evidence_note": "照片里有绿、蓝两只。生图只放一只。罐径 65 mm；去盖罐身约 240 mm，含嘴取 260 mm。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": true,
+      "shape_en": "one slim green or blue spray can, metal nozzle, recessed base",
+      "prompt_note": "Do: one can only, print faded, in an open gap. Don't: a second can, an extinguisher, or a hidden speck.",
+      "render_scale": 1
+    },
+    {
+      "id": "S92",
+      "reference": "2-54_金属衬套.jpg",
+      "name": "2-54 金属衬套",
+      "category": "管件",
+      "original": "57_金属衬套_管接头.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "总长": 60,
+        "最大外径": 45
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        60,
+        60
+      ],
+      "parts": {},
+      "features": [
+        "短金属套",
+        "内孔",
+        "台阶外圆"
+      ],
+      "exposure": "露出外圆和孔口",
+      "pose": "横放或孔口朝侧",
+      "forbid": [
+        "放大成法兰",
+        "画成销钉实心棒"
+      ],
+      "evidence_note": "衬套或短接头。长 60 mm、外径 45 mm 为估算。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "short bushing, through hole, stepped outside",
+      "prompt_note": "Do: add only the small bushing in a gap and leave the scrap still. Don't: a solid rod, a flange, or a redrawn pile.",
+      "render_scale": 1
+    },
+    {
+      "id": "S93",
+      "reference": "2-55_蓝帽气动执行器.jpg",
+      "name": "2-55 蓝帽气动执行器",
+      "category": "阀门",
+      "original": "58_法兰阀门_蓝帽防护.jpg",
+      "material": "aluminium_steel",
+      "dimensions": {
+        "总长": 350,
+        "产品宽": 126
+      },
+      "reference_axis": "总长",
+      "cross": "产品宽",
+      "primary_range": [
+        350,
+        350
+      ],
+      "parts": {},
+      "features": [
+        "双活塞执行器",
+        "两端蓝色端盖",
+        "侧面所带阀门"
+      ],
+      "exposure": "露出缸体和一只蓝端盖",
+      "pose": "横放，阀门连在主体上",
+      "forbid": [
+        "蓝塑料盖生锈",
+        "丢掉端盖",
+        "只画阀门不画执行器"
+      ],
+      "evidence_note": "缸体比例接近 AT100：缸长 270 mm、宽 126 mm。照片含所带阀门，组件总长按 350 mm，不是纯缸长。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": false,
+      "shape_en": "pneumatic actuator, dusty blue end caps, valve on the side",
+      "prompt_note": "Do: dust the blue caps, dull the metal, valve attached, soft shadow. Don't: rust the plastic caps or a bright cutout.",
+      "render_scale": 1
+    },
+    {
+      "id": "S94",
+      "reference": "2-56_锈蚀T型管件.jpg",
+      "name": "2-56 锈蚀T型管件",
+      "category": "管件",
+      "original": "59_锈蚀T型管件_阀门.jpg",
+      "material": "cast_steel",
+      "dimensions": {
+        "总长": 130,
+        "最大外径": 60
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        130,
+        130
+      ],
+      "parts": {},
+      "features": [
+        "锈蚀T形或短阀",
+        "三个接口",
+        "铸造圆角"
+      ],
+      "exposure": "露出主体和两个接口",
+      "pose": "贴在废钢上",
+      "forbid": [
+        "拉成大口径三通",
+        "加手轮"
+      ],
+      "evidence_note": "小T形管件。总长 130 mm、外径 60 mm 为估算，接近 DN25 三通量级。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "small rusty tee, three ports",
+      "prompt_note": "Do: change only this part and keep the surrounding scrap still. Don't: redraw the pile or substitute a generic plate or pipe. Match the three ports.",
+      "render_scale": 1
+    },
+    {
+      "id": "S96",
+      "reference": "2-57_耳环长液压缸.jpg",
+      "name": "2-57 耳环长液压缸",
+      "category": "液压缸",
+      "original": "61_长液压缸_耳环端.jpg",
+      "material": "painted_steel_chrome",
+      "dimensions": {
+        "缩回含两耳总长": 560,
+        "缸筒外径": 63
+      },
+      "reference_axis": "缩回含两耳总长",
+      "cross": "缸筒外径",
+      "primary_range": [
+        560,
+        560
+      ],
+      "parts": {},
+      "features": [
+        "较长缸筒",
+        "杆端耳环",
+        "镀铬杆"
+      ],
+      "exposure": "露出缸筒和耳环",
+      "pose": "横放在料堆上，不带上周围的其他缸",
+      "forbid": [
+        "把旁边的气缸一起生成",
+        "杆涂成整段橙锈"
+      ],
+      "evidence_note": "无铭牌。长缸缩回总长 560 mm、缸筒外径 63 mm。参考图里旁边的零件不是本体。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "one long barrel, rod-end eye, oiled rod",
+      "prompt_note": "Do: one cylinder only, eye attached, scrap still around it. Don't: copy the neighboring cylinders or redraw the pile.",
+      "render_scale": 1
+    },
+    {
+      "id": "S98",
+      "reference": "2-58_法兰阀弯管组件.jpg",
+      "name": "2-58 法兰阀弯管组件",
+      "category": "阀门",
+      "original": "63_微信补拍_法兰阀门弯管.jpg",
+      "material": "cast_steel",
+      "dimensions": {
+        "总长": 480,
+        "最大外径": 115
+      },
+      "reference_axis": "总长",
+      "cross": "最大外径",
+      "primary_range": [
+        480,
+        480
+      ],
+      "parts": {},
+      "features": [
+        "小法兰阀",
+        "一根弯管",
+        "阀和管连成一件"
+      ],
+      "exposure": "露出阀门和一段弯管",
+      "pose": "管子贴着废钢，阀门不悬空",
+      "forbid": [
+        "只画阀门丢掉弯管",
+        "弯管单独成为第二件"
+      ],
+      "evidence_note": "组件未拆开测量。总长按 480 mm，法兰按 DN25 外径 115 mm 量级。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "small flanged valve and its bent pipe, one piece",
+      "prompt_note": "Do: valve and bent pipe stay one piece in the pile's light. Don't: drop the pipe or redraw the scrap.",
+      "render_scale": 1
+    },
+    {
+      "id": "S99",
+      "reference": "2-59_蓝锈小气瓶.jpg",
+      "name": "2-59 蓝锈小气瓶",
+      "category": "气瓶",
+      "original": "64_微信补拍_蓝锈圆柱罐.jpg",
+      "material": "painted_steel",
+      "dimensions": {
+        "总高": 320,
+        "钢瓶外径": 108
+      },
+      "reference_axis": "总高",
+      "cross": "钢瓶外径",
+      "primary_range": [
+        320,
+        320
+      ],
+      "parts": {},
+      "features": [
+        "较短的蓝漆气瓶",
+        "两端圆封头",
+        "表面锈斑"
+      ],
+      "exposure": "露出瓶身和一端封头",
+      "pose": "横卧",
+      "forbid": [
+        "套用4L或40L瓶的高度",
+        "补灭火器握把"
+      ],
+      "evidence_note": "钢印未辨认。较短比例按约 2 L 无缝瓶，外径 108 mm、瓶高 320 mm。",
+      "status": "similar_catalog_2026-12-01",
+      "length_is_overall": false,
+      "shape_en": "short blue cylinder, rounded ends, rust spots",
+      "prompt_note": "Do: keep it short and readable in a gap, rust only in spots. Don't: a tall bottle or an empty pile.",
+      "render_scale": 1
+    },
+    {
+      "id": "S100",
+      "reference": "2-60_镀铬端盖滤清器.jpg",
+      "name": "2-60 镀铬端盖滤清器",
+      "category": "过滤器",
+      "original": "65_微信补拍_滤清器壳体_镀铬端盖.jpg",
+      "material": "stainless_steel",
+      "dimensions": {
+        "总高": 200,
+        "最大外径": 110,
+        "筒体外径": 85
+      },
+      "reference_axis": "总高",
+      "cross": "最大外径",
+      "primary_range": [
+        200,
+        200
+      ],
+      "parts": {},
+      "features": [
+        "筒形壳体",
+        "镀铬圆端盖",
+        "侧向接口"
+      ],
+      "exposure": "露出筒壁和镀铬端盖",
+      "pose": "横放，端盖连着壳体",
+      "forbid": [
+        "端盖画成红锈",
+        "画成药瓶",
+        "丢掉端盖"
+      ],
+      "evidence_note": "无铭牌。壳体高 200 mm、筒径 85 mm、端盖外径 110 mm 为估算。",
+      "status": "estimated_working_dimensions_not_measured",
+      "length_is_overall": true,
+      "shape_en": "filter body, dull chrome end cap, side port",
+      "prompt_note": "Do: cap stays on, chrome only oily, same light as the pile, whole filter visible. Don't: red rust over the cap, a missing cap, or a pasted rectangle.",
+      "render_scale": 1
     }
   ]
 }

@@ -8,9 +8,13 @@ import argparse
 import base64
 import json
 import os
+import shutil
 import signal
 import sys
+import tempfile
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from io import BytesIO
 from pathlib import Path
@@ -127,7 +131,7 @@ def request_stop(signum: int, _frame: Any) -> None:
     raise KeyboardInterrupt
 
 
-def jpeg_data_url(path: Path, max_side: int, quality: int = 90) -> str:
+def jpeg_bytes(path: Path, max_side: int, quality: int = 90) -> bytes:
     with Image.open(path) as source:
         image = ImageOps.exif_transpose(source).convert("RGB")
     scale = min(1.0, max_side / max(image.size))
@@ -137,7 +141,14 @@ def jpeg_data_url(path: Path, max_side: int, quality: int = 90) -> str:
         image = image.resize((width, height), Image.Resampling.LANCZOS)
     buffer = BytesIO()
     image.save(buffer, format="JPEG", quality=quality, optimize=True)
-    encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
+    return buffer.getvalue()
+
+
+def numbered_jpeg_data_url(source: Path, sent_dir: Path, number: int, max_side: int, quality: int) -> str:
+    """先写成纯数字文件名，再编码送出。物品库原文件不改名，请求里也不带原文件名。"""
+    target = sent_dir / f"{number}.jpg"
+    target.write_bytes(jpeg_bytes(source, max_side, quality))
+    encoded = base64.b64encode(target.read_bytes()).decode("ascii")
     return f"data:image/jpeg;base64,{encoded}"
 
 
@@ -363,9 +374,9 @@ DIM_EN = {
     "端到端长": "end-to-end length",
     "端盖宽": "end-cap width",
     "端盖高": "end-cap height",
-    "筒体外径": "shell OD",
-    "筒体直径": "shell diameter",
-    "筒体高度": "shell height",
+    "筒体外径": "body OD",
+    "筒体直径": "body diameter",
+    "筒体高度": "body height",
     "管路中心线至手柄顶": "centerline to handle top",
     "缩回主体高": "retracted body height",
     "缩回含两耳总长": "retracted length over eyes",
@@ -380,9 +391,9 @@ DIM_EN = {
     "耳孔直径": "eye bore",
     "耳环孔径": "eye bore",
     "螺旋顶杆直径": "screw diameter",
-    "软管展开长": "hose length",
+    "软管展开长": "tube length",
     "轴孔直径": "bore diameter",
-    "轴心高": "shaft-center height",
+    "轴心高": "center height",
     "轴承宽": "bearing width",
     "轴线高": "axis height",
     "钢瓶外径": "cylinder OD",
@@ -391,6 +402,23 @@ DIM_EN = {
     "阀杆轴线至手柄远端": "stem axis to handle tip",
     "面对面长": "face-to-face length",
     "顶盖法兰外径": "top-flange OD",
+    "总长": "overall length",
+    "含嘴总高": "height with nozzle",
+    "直径": "diameter",
+    "辊长": "roller length",
+    "销长": "rod length",
+    "销径": "rod diameter",
+    "压扁长": "crushed length",
+    "压扁宽": "crushed width",
+    "剪切头长": "cutter-head length",
+    "剪切头宽": "cutter-head width",
+    "阀块长": "manifold length",
+    "阀块宽": "manifold width",
+    "阀块高": "manifold height",
+    "底板边长": "plate size",
+    "边长": "side length",
+    "阀盖直径": "cap diameter",
+    "柄径": "handle diameter",
 }
 
 
@@ -460,25 +488,25 @@ def build_prompt(item: dict[str, Any], scale: dict[str, Any]) -> str:
     )
     extra = f"\nNote — {note}" if note and note not in identity else ""
     return (
-        f"Add 1 scrap part to photo 1 only: {item['id']}.\n"
-        "Do: keep every other pixel, the timestamp, and the camera text.\n"
-        "Don't: change the background or add a second object.\n"
-        "Photo 2 — Do: copy only its silhouette.\n"
-        "Photo 2 — Don't: copy its backdrop, grid, text, arrows, or new paint.\n"
-        f"Shape — Do: {identity}. Solid, opaque, closed outline.\n"
-        "Shape — Don't: change the type, blur, ghost, melt, or omit a part from photo 2.\n"
+        f"Add 1 scrap machine part to photo 1 only: {item['id']}.\n"
+        "Do: draw that one part complete and easy to see in an open gap. Leave the timestamp, the camera text, and the rest of photo 1 unchanged.\n"
+        "Don't: return photo 1 with nothing added, bury the part, or add a second object.\n"
+        "Photo 2 — Do: lift only the machine part off its floor. Use one view for its shape and its real parts.\n"
+        "Photo 2 — Don't: bring photo 2's ground with it. No concrete, no grey floor, no floor shadow, no white gap, no photo grid, no text, and no rectangular tile around the part.\n"
+        f"Shape — Do: {identity}. Use the same dull light as the scrap it touches.\n"
+        "Shape — Don't: change the type, melt it, leave it out, or give it a bright sticker edge.\n"
         f"Size — Do: The hopper opening is {HOPPER_WIDTH_MM} mm and covers {_percent(scale['hopper_span'])} of this image width. "
         f"Hard cap: {axis} is {_mm(length)} mm, {opening}, and at most {length_cap} of the image width. "
-        f"{cross_cap}{scale_note}Draw one whole part that meets {'both caps' if cross_cap else 'this cap'} and keeps photo-2 proportions. "
-        "If either axis covers more of the frame than its cap, shrink the part until it does not.\n"
+        f"{cross_cap}{scale_note}Use the full cap, not a smaller speck. Draw one whole part that meets {'both caps' if cross_cap else 'this cap'} and keeps photo-2 proportions. "
+        "If either axis would pass its cap, shrink only until it meets the cap, then stop. A small cap is still one whole part.\n"
         "Size — Don't: pass either image-width cap. Don't copy photo 2's apparent size; it is a close-up and is not a ruler. "
-        f"Don't enlarge the part to fill the pile, and don't shrink it to a speck. Don't zoom, crop, or move the camera closer: photo 1's framing and the surrounding scrap stay the same size. Hiding an edge does not allow a larger body. {axis_ban}\n"
+        f"Don't enlarge the part past its cap. Don't shrink it far below the cap, and don't skip it. Don't zoom, crop, or move the camera: photo 1's framing stays the same. {axis_ban}\n"
         f"mm — Do: {axis_rule}{cross_bit}{extra_bit}{part_bit}\n"
         "mm — Don't: exceed any listed millimeter, enlarge a part, or invent a larger overall size.\n"
         "Wear — Do: soil the whole surface to the dirt level of the scrap it touches: brown rust on steel, grey dust packed into seams and coils, black oil smears, paint only as small dull chips.\n"
-        "Wear — Don't: leave a clean, bright, glossy, or showroom patch. Don't blur the outline or bury the identifying body. Don't rust plastic. Don't turn stainless into solid red rust.\n"
-        "Place — Do: set it down in a pocket so the underside is supported along the body, with scrap touching the whole length that faces down.\n"
-        "Place — Don't: leave a gap under the body, float it, stand it upright in a hole, bridge a gap, or balance it on a tip. Don't let a rod, plate, or beam pass through the solid body, and don't let the background show through it."
+        "Wear — Don't: leave a clean showroom patch, a grey concrete pad, a bright rim, or a paler halo. Don't hide the whole part. Don't rust plastic. Don't turn stainless into solid red rust.\n"
+        "Place — Do: set the whole part on photo 1's scrap in a clear gap. The ground under and around it stays photo 1. Bottom supported, only the near edge lightly touched by scrap, with a soft contact shadow on that scrap. The middle of the part stays visible.\n"
+        "Place — Don't: float it, leave photo 2's concrete under it, leave a gap under the body, cover its middle, or stand it upright in a hole. Nearby bars stay outside the solid part."
         f"{extra}"
     )
 
@@ -549,6 +577,51 @@ def decode_generated_images(payload: dict[str, Any]) -> list[bytes]:
     return images
 
 
+def split_contiguous(items: list[Any], workers: int) -> list[list[Any]]:
+    """按顺序把组合切成连续的几段，段数不超过任务数。"""
+    if workers < 1:
+        raise ValueError("workers 必须大于 0")
+    if not items:
+        return []
+    lanes = min(workers, len(items))
+    base, extra = divmod(len(items), lanes)
+    chunks: list[list[Any]] = []
+    start = 0
+    for lane in range(lanes):
+        count = base + (1 if lane < extra else 0)
+        chunks.append(items[start:start + count])
+        start += count
+    return chunks
+
+
+def merge_lane_images(generated_dir: Path, records: list[dict[str, Any]]) -> None:
+    """各路完成后，按背景×物品组合号把图片移到生成图根目录。"""
+    grouped: dict[int, list[dict[str, Any]]] = {}
+    for record in records:
+        output = record.get("output") or {}
+        index = record.get("index")
+        if output.get("status") == "ok" and isinstance(index, int) and output.get("lane_image"):
+            grouped.setdefault(index, []).append(record)
+    for index, group in grouped.items():
+        group.sort(key=lambda item: int((item.get("output") or {}).get("local_part") or 1))
+        for part, record in enumerate(group, start=1):
+            output = record["output"]
+            source = generated_dir / str(output["lane_image"])
+            stamp = str(output.get("stamp") or datetime.now().astimezone().strftime("%Y%m%d%H%M"))
+            suffix = source.suffix.lstrip(".") or "png"
+            name = f"{index:04d}_{stamp}.{suffix}" if len(group) == 1 else f"{index:04d}_{part}_{stamp}.{suffix}"
+            target = generated_dir / name
+            if source.is_file():
+                source.replace(target)
+            output["generated_image"] = f"生成图/{name}"
+            output.pop("lane_image", None)
+            output.pop("local_part", None)
+            output.pop("stamp", None)
+    for path in generated_dir.glob("路*"):
+        if path.is_dir():
+            shutil.rmtree(path, ignore_errors=True)
+
+
 def cost_shares(total: float, count: int) -> list[float]:
     """把一次调用的费用分到每张图上，四舍五入后的合计仍等于本次调用费用。"""
     if count < 1:
@@ -575,6 +648,7 @@ def main() -> int:
     parser.add_argument("--output-compression", type=int, default=None)
     parser.add_argument("--moderation", default=None, choices=MODERATIONS)
     parser.add_argument("--n", type=int, default=None)
+    parser.add_argument("--workers", type=int, default=1, choices=(1, 2, 3), help="并发生成路数，最多 3")
     parser.add_argument("--output-root", type=Path, default=None)
     parser.add_argument("--config", type=Path, default=ROOT / "config_openai.yaml")
     args, _unknown = parser.parse_known_args()
@@ -682,15 +756,14 @@ def main() -> int:
     if hasattr(signal, "SIGBREAK"):
         signal.signal(signal.SIGBREAK, request_stop)
 
-    session = requests.Session()
     spent = 0.0
     records: list[dict[str, Any]] = []
-    next_index = 1
     interrupted = False
     endpoint = f"{base}/images/edits"
     suffix = "png" if output_format == "png" else output_format
+    state_lock = threading.Lock()
     prepared = []
-    for _rank, model_name, rank_quality, item, background in pairs:
+    for combo_index, (_rank, model_name, rank_quality, item, background) in enumerate(pairs, start=1):
         scale = frame_scale(item, background)
         prompt = build_prompt(item, scale)
         print(
@@ -699,165 +772,247 @@ def main() -> int:
             f"{scale['cross_name'] or '-'} "
             f"{_percent(scale['cross_fraction']) if scale['cross_fraction'] is not None else '-'}"
         )
-        prepared.append((model_name, rank_quality, item, background, scale, prompt))
-    total = len(prepared)
-    publish_progress(out_dir.name, total, records, spent, budget, None, True)
-    try:
-        for model_name, rank_quality, item, background, scale, prompt in prepared:
-            reference_name = item["reference_filename"]
-            base_input = {
-                "object_id": item["id"],
-                "object_name": item["name"],
-                "object_size_mm": object_size_mm(item),
-                "frame_scale": scale,
-                "background_source": background.name,
-                "six_view": reference_name,
-                "model": model_name,
-                "quality": rank_quality,
-                "complexity": complexity,
-                "complexity_sent": complexity if model_name in COMPLEXITY_MODELS else None,
-                "size": size,
-                "background_mode": background_mode,
-                "output_format": output_format,
-                "output_compression": compression,
-                "moderation": moderation,
-                "n": count,
+        prepared.append(
+            {
+                "index": combo_index,
+                "model_name": model_name,
+                "rank_quality": rank_quality,
+                "item": item,
+                "background": background,
+                "scale": scale,
                 "prompt": prompt,
             }
-            hold = reserve_for(rank_quality)
-            if per_image is not None:
-                hold = min(hold, per_image)
-            current = {
-                "object_id": item["id"],
-                "object_name": item["name"],
-                "background": background.name,
-            }
+        )
+    lanes = split_contiguous(prepared, args.workers)
+    total = len(prepared)
+    publish_progress(out_dir.name, total, records, spent, budget, None, True)
+
+    def remember(record: dict[str, Any], current: dict[str, str] | None) -> None:
+        with state_lock:
+            records.append(record)
             publish_progress(out_dir.name, total, records, spent, budget, current, True)
+
+    def reserve_hold(hold: float) -> str:
+        nonlocal spent
+        with state_lock:
+            if _STOP_REQUESTED:
+                return "stop"
             if spent > 0 and spent + hold > budget + 1e-9:
-                records.append(
-                    {
-                        "index": None,
-                        "input": base_input,
-                        "output": {
-                            "status": "stopped_budget",
-                            "cost_usd": None,
-                            "error_reason": "剩余预算不够再生成一张。",
-                        },
-                    }
-                )
-                break
-            reference = ROOT / "input" / "objects" / "six_views" / reference_name
-            images = [jpeg_data_url(background, 1536, 90), jpeg_data_url(reference, 1280, 92)]
-            sent_complexity = complexity if model_name in COMPLEXITY_MODELS else None
-            edit_call = ImageEditCall(
-                prompt=prompt,
-                images=images,
-                quality=rank_quality,
-                size=size,
-                background=background_mode,
-                output_format=output_format,
-                output_compression=compression,
-                moderation=moderation,
-                count=count,
-                complexity=str(sent_complexity) if sent_complexity else None,
-            )
-            complexity_applied = False
-            try:
-                if model_name not in IMAGE_EDIT_CALLS:
-                    raise ValueError(f"{model_name} 没有单独的现行调用函数，已拒绝发送")
-                response = None
-                sent_body = None
-                current = session
-                last_error: Exception | None = None
-                for attempt in range(3):
-                    try:
-                        response, sent_body = call_image_edit(
-                            model_name, current, endpoint, api_key, edit_call, 240
-                        )
-                        break
-                    except requests.RequestException as exc:
-                        last_error = exc
-                        print(
-                            f"[retry] {model_name} {item['id']} 第 {attempt + 1} 次 {exc.__class__.__name__}",
-                            file=sys.stderr,
-                        )
-                        if attempt == 2:
-                            raise
-                        time.sleep(1.5)
-                        current = requests.Session()
-                if response is None or sent_body is None:
-                    raise last_error or RuntimeError("没有收到接口响应")
-                complexity_applied = "complexity" in sent_body
-                if response.status_code != 200:
-                    raise RuntimeError(f"HTTP {response.status_code}: {response.text[:500]}")
-                payload = response.json()
-                generated = decode_generated_images(payload)
-                actual = usage_cost_usd(payload.get("usage"), model_name)
-                if actual is None:
-                    raise RuntimeError("响应没有 usage，已停止以免无法记账")
-                usage = payload.get("usage") or {}
-                details = usage.get("input_tokens_details") or {}
-                written: list[Path] = []
-                new_records: list[dict[str, Any]] = []
-                try:
-                    for offset, blob in enumerate(generated):
-                        index = next_index + offset
-                        image_path = generated_dir / f"{index:04d}.{suffix}"
-                        written.append(image_path)
-                        image_path.write_bytes(blob)
-                        new_records.append(
-                            {
-                                "index": index,
-                                "input": base_input,
-                                "output": {
-                                    "status": "ok",
-                                    "generated_image": f"生成图/{image_path.name}",
-                                    "cost_usd": cost_shares(actual, len(generated))[offset],
-                                    "request_cost_usd": round(actual, 6),
-                                    "quality": payload.get("quality"),
-                                    "size": payload.get("size"),
-                                    "complexity_applied": complexity_applied,
-                                    "input_tokens": usage.get("input_tokens"),
-                                    "text_tokens": details.get("text_tokens"),
-                                    "image_tokens": details.get("image_tokens"),
-                                    "output_tokens": usage.get("output_tokens"),
-                                },
-                            }
-                        )
-                except (Exception, KeyboardInterrupt):
-                    for path in written:
-                        path.unlink(missing_ok=True)
-                    raise
-                spent += actual
-                records.extend(new_records)
-                next_index += len(generated)
-                publish_progress(out_dir.name, total, records, spent, budget, None, True)
-                print(f"[ok] {model_name} {rank_quality} ${actual:.4f} 累计 ${spent:.4f}")
-                if per_image is not None and actual > per_image + 1e-9:
-                    print(f"[stop] 这一张 ${actual:.4f} 超过单张上限 ${per_image:.2f}")
+                return "budget"
+            spent += hold
+            return "ok"
+
+    def settle_hold(hold: float, actual: float | None) -> None:
+        nonlocal spent
+        with state_lock:
+            spent += (0.0 if actual is None else actual) - hold
+
+    def run_lane(lane_no: int, jobs: list[dict[str, Any]]) -> None:
+        nonlocal interrupted
+        lane_dir = generated_dir / f"路{lane_no}"
+        lane_dir.mkdir(parents=True, exist_ok=True)
+        sent_dir = Path(tempfile.mkdtemp(prefix=f"sent-lane{lane_no}-"))
+        session = requests.Session()
+        local_index = 1
+        try:
+            for job in jobs:
+                if _STOP_REQUESTED:
+                    interrupted = True
                     break
-            except Exception as exc:
-                message = str(exc)[:500]
-                records.append(
-                    {
-                        "index": None,
-                        "input": base_input,
-                        "output": {
-                            "status": "error",
-                            "cost_usd": None,
-                            "complexity_applied": complexity_applied,
-                            "error": message,
-                            "error_reason": explain_error(message),
+                model_name = job["model_name"]
+                rank_quality = job["rank_quality"]
+                item = job["item"]
+                background = job["background"]
+                prompt = job["prompt"]
+                reference_name = item["reference_filename"]
+                base_input = {
+                    "object_id": item["id"],
+                    "object_name": item["name"],
+                    "object_size_mm": object_size_mm(item),
+                    "frame_scale": job["scale"],
+                    "background_source": background.name,
+                    "six_view": reference_name,
+                    "model": model_name,
+                    "quality": rank_quality,
+                    "complexity": complexity,
+                    "complexity_sent": complexity if model_name in COMPLEXITY_MODELS else None,
+                    "size": size,
+                    "background_mode": background_mode,
+                    "output_format": output_format,
+                    "output_compression": compression,
+                    "moderation": moderation,
+                    "n": count,
+                    "prompt": prompt,
+                    "lane": lane_no,
+                }
+                hold = reserve_for(rank_quality)
+                if per_image is not None:
+                    hold = min(hold, per_image)
+                current = {
+                    "object_id": item["id"],
+                    "object_name": item["name"],
+                    "background": background.name,
+                    "lane": str(lane_no),
+                }
+                with state_lock:
+                    publish_progress(out_dir.name, total, records, spent, budget, current, True)
+                slot = reserve_hold(hold)
+                if slot == "stop":
+                    interrupted = True
+                    break
+                if slot == "budget":
+                    remember(
+                        {
+                            "index": job["index"],
+                            "input": base_input,
+                            "output": {
+                                "status": "stopped_budget",
+                                "cost_usd": None,
+                                "error_reason": "剩余预算不够再生成一张。",
+                            },
                         },
-                    }
+                        None,
+                    )
+                    print(f"[stop] 路{lane_no} 剩余预算不够再生成一张")
+                    break
+                reference = ROOT / "input" / "objects" / "six_views" / reference_name
+                images = [
+                    numbered_jpeg_data_url(background, sent_dir, 1, 1536, 90),
+                    numbered_jpeg_data_url(reference, sent_dir, 2, 1280, 92),
+                ]
+                base_input["sent_images"] = ["1.jpg", "2.jpg"]
+                sent_complexity = complexity if model_name in COMPLEXITY_MODELS else None
+                edit_call = ImageEditCall(
+                    prompt=prompt,
+                    images=images,
+                    quality=rank_quality,
+                    size=size,
+                    background=background_mode,
+                    output_format=output_format,
+                    output_compression=compression,
+                    moderation=moderation,
+                    count=count,
+                    complexity=str(sent_complexity) if sent_complexity else None,
                 )
-                publish_progress(out_dir.name, total, records, spent, budget, None, True)
-                print(f"[fail] {model_name}: {records[-1]['output']['error']}", file=sys.stderr)
-            if spent > budget:
-                print(f"[stop] 累计 ${spent:.4f} 已超过预算 ${budget:.2f}")
-                break
+                complexity_applied = False
+                settled = False
+                try:
+                    if model_name not in IMAGE_EDIT_CALLS:
+                        raise ValueError(f"{model_name} 没有单独的现行调用函数，已拒绝发送")
+                    response = None
+                    sent_body = None
+                    current_session = session
+                    last_error: Exception | None = None
+                    for attempt in range(3):
+                        try:
+                            response, sent_body = call_image_edit(
+                                model_name, current_session, endpoint, api_key, edit_call, 240
+                            )
+                            break
+                        except requests.RequestException as exc:
+                            last_error = exc
+                            print(
+                                f"[retry] 路{lane_no} {model_name} {item['id']} 第 {attempt + 1} 次 {exc.__class__.__name__}",
+                                file=sys.stderr,
+                            )
+                            if attempt == 2:
+                                raise
+                            time.sleep(1.5)
+                            current_session = requests.Session()
+                    if response is None or sent_body is None:
+                        raise last_error or RuntimeError("没有收到接口响应")
+                    complexity_applied = "complexity" in sent_body
+                    if response.status_code != 200:
+                        raise RuntimeError(f"HTTP {response.status_code}: {response.text[:500]}")
+                    payload = response.json()
+                    generated = decode_generated_images(payload)
+                    actual = usage_cost_usd(payload.get("usage"), model_name)
+                    if actual is None:
+                        raise RuntimeError("响应没有 usage，已停止以免无法记账")
+                    settle_hold(hold, actual)
+                    settled = True
+                    usage = payload.get("usage") or {}
+                    details = usage.get("input_tokens_details") or {}
+                    written: list[Path] = []
+                    new_records: list[dict[str, Any]] = []
+                    try:
+                        shares = cost_shares(actual, len(generated))
+                        for offset, blob in enumerate(generated):
+                            stamp = datetime.now().astimezone().strftime("%Y%m%d%H%M")
+                            image_path = lane_dir / f"{local_index:04d}_{stamp}.{suffix}"
+                            written.append(image_path)
+                            image_path.write_bytes(blob)
+                            new_records.append(
+                                {
+                                    "index": job["index"],
+                                    "input": base_input,
+                                    "output": {
+                                        "status": "ok",
+                                        "lane_image": f"路{lane_no}/{image_path.name}",
+                                        "local_part": offset + 1,
+                                        "stamp": stamp,
+                                        "cost_usd": shares[offset],
+                                        "request_cost_usd": round(actual, 6),
+                                        "quality": payload.get("quality"),
+                                        "size": payload.get("size"),
+                                        "complexity_applied": complexity_applied,
+                                        "input_tokens": usage.get("input_tokens"),
+                                        "text_tokens": details.get("text_tokens"),
+                                        "image_tokens": details.get("image_tokens"),
+                                        "output_tokens": usage.get("output_tokens"),
+                                    },
+                                }
+                            )
+                            local_index += 1
+                    except (Exception, KeyboardInterrupt):
+                        for path in written:
+                            path.unlink(missing_ok=True)
+                        raise
+                    with state_lock:
+                        records.extend(new_records)
+                        publish_progress(out_dir.name, total, records, spent, budget, None, True)
+                    print(f"[ok] 路{lane_no} {model_name} {rank_quality} ${actual:.4f} 累计 ${spent:.4f}")
+                    if per_image is not None and actual > per_image + 1e-9:
+                        print(f"[stop] 路{lane_no} 这一张 ${actual:.4f} 超过单张上限 ${per_image:.2f}")
+                        break
+                    if spent > budget:
+                        print(f"[stop] 路{lane_no} 累计 ${spent:.4f} 已超过预算 ${budget:.2f}")
+                        break
+                except Exception as exc:
+                    if not settled:
+                        settle_hold(hold, None)
+                    message = str(exc)[:500]
+                    remember(
+                        {
+                            "index": job["index"],
+                            "input": base_input,
+                            "output": {
+                                "status": "error",
+                                "cost_usd": None,
+                                "complexity_applied": complexity_applied,
+                                "error": message,
+                                "error_reason": explain_error(message),
+                            },
+                        },
+                        None,
+                    )
+                    print(f"[fail] 路{lane_no} {model_name}: {message}", file=sys.stderr)
+        finally:
+            shutil.rmtree(sent_dir, ignore_errors=True)
+
+    try:
+        if lanes:
+            with ThreadPoolExecutor(max_workers=len(lanes)) as executor:
+                futures = [executor.submit(run_lane, lane_no, jobs) for lane_no, jobs in enumerate(lanes, start=1)]
+                for future in futures:
+                    try:
+                        future.result()
+                    except Exception as exc:
+                        print(f"[fail] 一路没有跑完: {exc}", file=sys.stderr)
     except KeyboardInterrupt:
         interrupted = True
+    records.sort(key=lambda item: (item.get("index") is None, item.get("index") or 0, (item.get("output") or {}).get("local_part") or 0))
+    merge_lane_images(generated_dir, records)
     publish_progress(out_dir.name, total, records, spent, budget, None, False)
 
     metadata = {
@@ -865,6 +1020,7 @@ def main() -> int:
         "date": datetime.now().astimezone().strftime("%Y-%m-%d"),
         "budget_usd": budget,
         "per_image_usd": per_image,
+        "workers": args.workers,
         "spent_usd": round(spent, 6),
         "items": records,
     }
