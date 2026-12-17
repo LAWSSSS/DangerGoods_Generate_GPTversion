@@ -83,7 +83,8 @@ textarea { border: 1px solid #d5dce6; border-radius: 0.6rem; padding: 0.55rem 0.
 .progress-fill { height: 100%; width: 0; background: var(--blue); border-radius: inherit; transition: width 200ms ease; }
 .progress-fill.indeterminate { width: 40%; animation: progress-slide 1.2s ease-in-out infinite; }
 @keyframes progress-slide { from { transform: translateX(-120%); } to { transform: translateX(280%); } }
-.progress .note { margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+.progress-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-top: 0.6rem; }
+.progress .note { margin: 0; overflow-wrap: anywhere; flex: 1; }
 .history-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-bottom: 1.25rem; }
 .history-bar .note { margin: 0; }
 pre.meta { white-space: pre-wrap; word-break: break-word; background: #f8fafc; border-radius: 0.6rem; padding: 0.7rem; max-height: 280px; overflow: auto; font-size: 0.78rem; }
@@ -231,6 +232,7 @@ main { padding: 1rem 1.6rem 2rem; display: flex; flex-direction: column; gap: 1r
 .button.secondary:hover { background: #f8fafc; }
 .button.ghost { background: transparent; color: var(--navy); border-color: var(--line); }
 .button:disabled { opacity: 0.55; cursor: wait; }
+.button[hidden] { display: none; }
 label.button { position: relative; cursor: pointer; }
 .file-input {
   position: absolute;

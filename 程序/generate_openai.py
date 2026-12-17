@@ -78,7 +78,7 @@ HOPPER_WIDTH_MM = 2500
 BURY_RULES = (
     "Depth — Do: read photo 1 as two layers. Its bars and coils are the near layer. "
     "The part is the far layer, set down behind one of those bars. That near bar covers the part completely, "
-    "so the part is drawn only on the near side of the bar, and one edge of the bar cuts across the part.\n"
+    "so the part is drawn only on the near side of the bar, and one edge of the bar forms the boundary of the drawn part.\n"
     "Depth — Don't: draw any of the part that the near bar covers. No faint shape behind the steel, "
     "no outline showing through it, no lighter patch, and no second copy beside the bar. "
     "Don't lay the part on top of the near bar.\n"
@@ -97,9 +97,9 @@ BURY_RULES = (
     "and don't stretch the drawn piece to fill the gap.\n"
     "Natural — Do: make the result look real and unedited. The part looks like it has been lying in that pile: "
     "the same light, the same color temperature, the same grain and shadow depth as the scrap around it, "
-    "the same dirt and rust level. The cut where the near bar covers it looks natural, "
+    "the same dirt and rust level. The boundary where the near bar covers it looks natural, "
     "and the part settles at a believable angle.\n"
-    "Natural — Don't: make it look pasted on, cut-and-pasted, composited, or lit by its own light. "
+    "Natural — Don't: make it look pasted on, collaged, composited, or lit by its own light. "
     "No mismatched white balance, no oversharp halo, no clean studio part, no random floating above the pile, "
     "and no tilt that the steel could not hold.\n"
 )
@@ -168,12 +168,13 @@ _STOP_REQUESTED = False
 
 
 def request_stop(signum: int, _frame: Any) -> None:
-    """第一次中断留出写记录的时间，第二次直接退出。"""
+    """第一次只停止排队任务，等当前进行中的图写完再退出；第二次立即退出。"""
     global _STOP_REQUESTED
     if _STOP_REQUESTED:
+        print("[stop] 再次中断，立即退出，记录可能不完整", flush=True)
         os._exit(128 + signum)
     _STOP_REQUESTED = True
-    raise KeyboardInterrupt
+    print("[stop] 收到中断，当前进行中的图写完后停止，不再开新图", flush=True)
 
 
 def jpeg_bytes(path: Path, max_side: int, quality: int = 90) -> bytes:
@@ -642,6 +643,7 @@ def publish_progress(
             "budget_usd": budget,
             "current": current,
             "error": last_error,
+            "stopping": bool(_STOP_REQUESTED and running),
         }
     )
 
@@ -689,6 +691,37 @@ def split_contiguous(items: list[Any], workers: int) -> list[list[Any]]:
         chunks.append(items[start:start + count])
         start += count
     return chunks
+
+
+def copy_unique_backgrounds(out_dir: Path, backgrounds: list[Path]) -> list[str]:
+    """把这次用到的背景各复制一份到结果根目录的背景图文件夹，同名文件只留一张。"""
+    dest_dir = out_dir / "背景图"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    copied: list[str] = []
+    seen: set[Path] = set()
+    for path in backgrounds:
+        if not path.is_file():
+            continue
+        resolved = path.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        target = dest_dir / path.name
+        if target.exists() and target.resolve() != resolved:
+            if target.stat().st_size == path.stat().st_size:
+                copied.append(f"背景图/{target.name}")
+                continue
+            index = 2
+            while True:
+                candidate = dest_dir / f"{path.stem}_{index}{path.suffix}"
+                if not candidate.exists():
+                    target = candidate
+                    break
+                index += 1
+        if not target.exists():
+            shutil.copy2(path, target)
+        copied.append(f"背景图/{target.name}")
+    return copied
 
 
 def merge_lane_images(generated_dir: Path, records: list[dict[str, Any]]) -> None:
@@ -745,7 +778,7 @@ def main() -> int:
     parser.add_argument("--output-compression", type=int, default=None)
     parser.add_argument("--moderation", default=None, choices=MODERATIONS)
     parser.add_argument("--n", type=int, default=None)
-    parser.add_argument("--workers", type=int, default=1, choices=(1, 2, 3), help="并发生成路数，最多 3")
+    parser.add_argument("--workers", type=int, default=1, choices=(1, 2, 3, 4, 5, 6, 7, 8, 9), help="并发生成路数，最多 9")
     parser.add_argument("--bury", action="store_true", help="用废钢埋住物品，只露出不到百分之三十")
     parser.add_argument("--output-root", type=Path, default=None)
     parser.add_argument("--config", type=Path, default=ROOT / "config_openai.yaml")
@@ -1117,8 +1150,11 @@ def main() -> int:
                         print(f"[fail] 一路没有跑完: {exc}", file=sys.stderr)
     except KeyboardInterrupt:
         interrupted = True
+    if _STOP_REQUESTED:
+        interrupted = True
     records.sort(key=lambda item: (item.get("index") is None, item.get("index") or 0, (item.get("output") or {}).get("local_part") or 0))
     merge_lane_images(generated_dir, records)
+    copy_unique_backgrounds(out_dir, backgrounds)
     publish_progress(out_dir.name, total, records, spent, budget, None, False)
 
     metadata = {

@@ -30,6 +30,7 @@ CONFIG = ROOT / "config_openai.yaml"
 SAVE_LOCK = threading.Lock()
 PROCESS_LOCK = threading.Lock()
 ACTIVE_PROCESSES: list[subprocess.Popen] = []
+STOP_STAGE = 0
 HOST = "127.0.0.1"
 PORT = 8765
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
@@ -98,35 +99,48 @@ def forget_process(proc: subprocess.Popen) -> None:
             ACTIVE_PROCESSES.remove(proc)
 
 
-def terminate_process(proc: subprocess.Popen) -> None:
+def signal_interrupt(proc: subprocess.Popen) -> None:
     if proc.poll() is not None:
         return
     if sys.platform == "win32":
         try:
             proc.send_signal(signal.CTRL_BREAK_EVENT)
-            proc.wait(timeout=3)
             return
-        except (subprocess.TimeoutExpired, OSError):
+        except OSError:
             proc.terminate()
-    else:
-        try:
-            os.killpg(proc.pid, signal.SIGTERM)
-        except (ProcessLookupError, PermissionError, OSError):
-            proc.terminate()
+            return
     try:
-        proc.wait(timeout=3)
+        os.killpg(proc.pid, signal.SIGTERM)
+    except (ProcessLookupError, PermissionError, OSError):
+        proc.terminate()
+
+
+def kill_process(proc: subprocess.Popen) -> None:
+    if proc.poll() is not None:
+        return
+    if sys.platform == "win32":
+        proc.kill()
+        return
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError, OSError):
+        proc.kill()
+
+
+def terminate_process(proc: subprocess.Popen) -> None:
+    if proc.poll() is not None:
+        return
+    signal_interrupt(proc)
+    try:
+        proc.wait(timeout=90)
+        return
     except subprocess.TimeoutExpired:
-        if sys.platform == "win32":
-            proc.kill()
-        else:
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except (ProcessLookupError, PermissionError, OSError):
-                proc.kill()
-        try:
-            proc.wait(timeout=2)
-        except subprocess.TimeoutExpired:
-            pass
+        pass
+    kill_process(proc)
+    try:
+        proc.wait(timeout=2)
+    except subprocess.TimeoutExpired:
+        pass
 
 
 def stop_processes() -> None:
@@ -134,6 +148,44 @@ def stop_processes() -> None:
         running = list(ACTIVE_PROCESSES)
     for proc in running:
         terminate_process(proc)
+
+
+def mark_stopping(forced: bool) -> None:
+    path = OUTPUT / "progress.json"
+    data: dict = {}
+    if path.is_file():
+        try:
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                data = loaded
+        except (OSError, json.JSONDecodeError):
+            data = {}
+    data["stopping"] = True
+    data["running"] = True
+    data["error"] = "正在强制结束。" if forced else "正在停止，当前进行中的图会写完，不再开新图。"
+    engine.write_progress(data)
+
+
+def interrupt_generation(force: bool = False) -> dict:
+    global STOP_STAGE
+    with PROCESS_LOCK:
+        running = [proc for proc in ACTIVE_PROCESSES if proc.poll() is None]
+    if not running:
+        return {"ok": True, "running": False, "forced": False, "stopping": False}
+    forced = bool(force) or STOP_STAGE >= 1
+    STOP_STAGE = 2 if forced else 1
+    mark_stopping(forced)
+    for proc in running:
+        if forced:
+            kill_process(proc)
+        else:
+            signal_interrupt(proc)
+    return {"ok": True, "running": True, "forced": forced, "stopping": True}
+
+
+def generation_busy() -> bool:
+    with PROCESS_LOCK:
+        return any(proc.poll() is None for proc in ACTIVE_PROCESSES)
 
 
 def popen_command(command: list[str]) -> subprocess.Popen:
@@ -344,13 +396,17 @@ def worker_count(raw) -> int:
     try:
         value = int(text)
     except ValueError:
-        raise ValueError("并发必须是 1、2 或 3") from None
-    if value not in (1, 2, 3):
-        raise ValueError("并发必须是 1、2 或 3")
+        raise ValueError("并发必须是 1 到 9") from None
+    if value not in (1, 2, 3, 4, 5, 6, 7, 8, 9):
+        raise ValueError("并发必须是 1 到 9")
     return value
 
 
 def run_generation(body: dict, files: list[tuple[str, str, bytes]]) -> dict:
+    global STOP_STAGE
+    if generation_busy():
+        raise ValueError("已有一次生成在进行，先停止后再开始")
+    STOP_STAGE = 0
     model = str(body.get("model") or "gpt-image-2")
     quality = str(body.get("quality") or "low")
     if model not in QUALITY_BY_MODEL or quality not in QUALITY_BY_MODEL[model]:
@@ -387,6 +443,7 @@ def run_generation(body: dict, files: list[tuple[str, str, bytes]]) -> dict:
         engine.write_progress(
             {
                 "running": True,
+                "stopping": False,
                 "folder": "",
                 "total": planned,
                 "done": 0,
@@ -409,16 +466,30 @@ def run_generation(body: dict, files: list[tuple[str, str, bytes]]) -> dict:
     try:
         record = newest_run(before)
     except RuntimeError:
+        if proc.returncode == 130:
+            raise RuntimeError("已停止生成。")
         if proc.returncode != 0:
             detail = stderr or stdout or "生成失败"
             raise RuntimeError(engine.explain_error(detail))
         raise
-    if proc.returncode != 0 and not any(item.get("status") == "ok" for item in record["items"]):
+    def item_status(item: dict) -> str:
+        return str((item.get("output") or {}).get("status") or item.get("status") or "")
+
+    if proc.returncode != 0 and not any(item_status(item) == "ok" for item in record["items"]):
         record["error"] = next(
-            (item.get("error_reason") or item.get("error") for item in record["items"] if item.get("status") != "ok"),
+            (
+                (item.get("output") or {}).get("error_reason")
+                or item.get("error_reason")
+                or (item.get("output") or {}).get("error")
+                or item.get("error")
+                for item in record["items"]
+                if item_status(item) != "ok"
+            ),
             "生成失败",
         )
     record["selection"] = {"backgrounds": backgrounds, "objects": objects, "count": planned}
+    if proc.returncode == 130:
+        record["interrupted"] = True
     return record
 
 
@@ -434,6 +505,7 @@ def settle_progress() -> None:
             pass
     data["running"] = False
     data["current"] = None
+    data["stopping"] = False
     engine.write_progress(data)
 
 
@@ -443,7 +515,11 @@ def count_generated(folder: str) -> int:
     directory = OUTPUT / "results" / folder / "生成图"
     if not directory.is_dir():
         return 0
-    return sum(1 for path in directory.iterdir() if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES)
+    return sum(
+        1
+        for path in directory.rglob("*")
+        if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
+    )
 
 
 def progress_status() -> dict:
@@ -456,16 +532,18 @@ def progress_status() -> dict:
                 data = loaded
         except (OSError, json.JSONDecodeError):
             data = {}
-    with PROCESS_LOCK:
-        running = any(proc.poll() is None for proc in ACTIVE_PROCESSES)
+    running = generation_busy()
     if not running:
         data["running"] = False
         data["current"] = None
+        data["stopping"] = False
     current = data.get("current") if data.get("running") else None
     folder = str(data.get("folder") or "")
     done = max(int(data.get("done") or 0), count_generated(folder))
+    stopping = bool(running and (data.get("stopping") or STOP_STAGE > 0))
     return {
         "running": bool(data.get("running")),
+        "stopping": stopping,
         "folder": folder,
         "total": int(data.get("total") or 0),
         "done": done,
@@ -483,31 +561,7 @@ def newest_run(started_dirs: set[Path]) -> dict:
     if not candidates:
         raise RuntimeError("没有找到这次的生成记录")
     path = max(candidates, key=lambda item: item.stat().st_mtime)
-    metadata = json.loads(path.read_text(encoding="utf-8"))
-    items = []
-    for item in metadata.get("items", []):
-        output = item.get("output") or {}
-        source = item.get("input") or {}
-        items.append(
-            {
-                "object_id": source.get("object_id"),
-                "object_name": source.get("object_name"),
-                "background": source.get("background_source"),
-                "status": output.get("status"),
-                "cost_usd": output.get("cost_usd"),
-                "error": output.get("error"),
-                "error_reason": recorded_reason(output),
-                "file": output.get("generated_image"),
-                "image_url": media_url(path.parent.name, output.get("generated_image")),
-            }
-        )
-    return {
-        "folder": path.parent.name,
-        "spent_usd": metadata.get("spent_usd"),
-        "budget_usd": metadata.get("budget_usd"),
-        "per_image_usd": metadata.get("per_image_usd"),
-        "items": items,
-    }
+    return run_detail(path.parent.name)
 
 
 def recorded_reason(output: dict) -> str:
@@ -558,6 +612,7 @@ def list_runs() -> list[dict]:
                 "per_image_usd": data.get("per_image_usd"),
                 "count": len(items),
                 "ok": sum(1 for item in items if (item.get("output") or {}).get("status") == "ok"),
+                "interrupted": bool(data.get("interrupted")),
                 "error_reason": next((recorded_reason(item.get("output") or {}) for item in items if recorded_reason(item.get("output") or {})), ""),
                 "preview": preview_url(folder, items),
                 "mtime": path.stat().st_mtime,
@@ -588,6 +643,7 @@ def run_detail(folder: str) -> dict:
         if relative:
             item["image_url"] = media_url(folder, relative)
     data["folder"] = folder
+    data["interrupted"] = bool(data.get("interrupted"))
     return data
 
 
@@ -768,6 +824,13 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/generate":
                 body, files = parse_request(self)
                 self.send_json(run_generation(body, files))
+                return
+            if path == "/api/stop":
+                length = int(self.headers.get("Content-Length") or 0)
+                body = json.loads(self.rfile.read(length).decode("utf-8") or "{}") if length else {}
+                if not isinstance(body, dict):
+                    raise ValueError("请求格式不对")
+                self.send_json(interrupt_generation(bool(body.get("force"))))
                 return
             if path == "/api/config":
                 self.send_json(save_config(self.read_json()))

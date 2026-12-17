@@ -422,13 +422,24 @@ function showResult(payload, failed) {
   const summary = document.createElement("p");
   summary.textContent = `花费 ${Number(payload.spent_usd).toFixed(4)} / ${Number(payload.budget_usd).toFixed(2)} 美元。单张上限 ${payload.per_image_usd == null ? "未设" : payload.per_image_usd} 美元。`;
   box.append(summary);
+  if (payload.interrupted) box.append(line("这一次已中断，已经完成的图都保留。"));
   if (payload.selection) {
     const bg = payload.selection.backgrounds.length;
     const obj = payload.selection.objects.length;
     box.append(line(`笛卡尔积 ${bg} × ${obj} = ${payload.selection.count} 张`));
   }
-  box.append(resultBrowser((payload.items || []).map((item) => ({
-      input: { object_id: item.object_id, object_name: item.object_name, background_source: item.background },
+  box.append(resultBrowser(normalizeResultItems(payload.items)));
+}
+
+function normalizeResultItems(items) {
+  return (items || []).map((item) => {
+    if (item.input || item.output) return item;
+    return {
+      input: {
+        object_id: item.object_id,
+        object_name: item.object_name,
+        background_source: item.background,
+      },
       output: {
         status: item.status,
         cost_usd: item.cost_usd,
@@ -437,7 +448,8 @@ function showResult(payload, failed) {
         generated_image: item.file,
       },
       image_url: item.image_url,
-  }))));
+    };
+  });
 }
 
 function resultBrowser(items) {
@@ -546,7 +558,9 @@ async function openRun(folder) {
   box.replaceChildren();
   const summary = document.createElement("p");
   summary.textContent = `花费 ${Number(payload.spent_usd || 0).toFixed(4)} / ${Number(payload.budget_usd || 0).toFixed(2)} 美元。`;
-  box.append(summary, resultBrowser(payload.items));
+  box.append(summary);
+  if (payload.interrupted) box.append(line("这一次已中断，已经完成的图都保留。"));
+  box.append(resultBrowser(normalizeResultItems(payload.items)));
   document.querySelectorAll(".history-window").forEach((button) => {
     button.classList.toggle("active", button.dataset.folder === folder);
   });
@@ -668,6 +682,16 @@ async function saveConfig() {
 }
 
 let progressTimer = 0;
+let stoppingJob = false;
+
+function setJobControls(running, stopping) {
+  $("generate").disabled = running;
+  $("stop-generate").hidden = !running;
+  $("stop-progress").hidden = !running;
+  const label = stopping ? "再次点击强制结束" : "停止生成";
+  $("stop-generate").textContent = label;
+  $("stop-progress").textContent = label;
+}
 
 function renderProgress(payload) {
   const total = Number(payload.total) || 0;
@@ -675,12 +699,15 @@ function renderProgress(payload) {
   const track = $("progress-track");
   const fill = $("progress-fill");
   const current = payload.current;
+  if (payload.running) setJobControls(true, Boolean(payload.stopping) || stoppingJob);
   if (!total) {
     fill.classList.add("indeterminate");
     fill.style.width = "";
     track.setAttribute("aria-valuenow", "0");
     track.setAttribute("aria-valuemax", "100");
-    $("progress-label").textContent = done ? `已生成 ${done} 张，这一次还在进行` : "正在准备生成";
+    $("progress-label").textContent = payload.stopping
+      ? "正在停止，当前进行中的图会写完"
+      : done ? `已生成 ${done} 张，这一次还在进行` : "正在准备生成";
     return;
   }
   fill.classList.remove("indeterminate");
@@ -689,7 +716,9 @@ function renderProgress(payload) {
   track.setAttribute("aria-valuemax", String(total));
   track.setAttribute("aria-valuenow", String(done));
   const lane = current && current.lane ? `路${current.lane} ` : "";
-  const name = current ? `正在生成 ${lane}${current.object_id || ""} ${current.object_name || ""}`.trim() : (done >= total ? "正在写入记录" : "等待下一张");
+  const name = payload.stopping
+    ? "正在停止"
+    : current ? `正在生成 ${lane}${current.object_id || ""} ${current.object_name || ""}`.trim() : (done >= total ? "正在写入记录" : "等待下一张");
   const spent = Number(payload.spent_usd || 0).toFixed(4);
   const budget = payload.budget_usd == null ? "" : ` / ${Number(payload.budget_usd).toFixed(2)} 美元`;
   const reason = payload.error ? ` · ${payload.error}` : "";
@@ -720,8 +749,10 @@ async function pollProgress() {
 }
 
 function startProgress() {
+  stoppingJob = false;
   $("progress").hidden = false;
-  renderProgress({ total: 0, done: 0 });
+  setJobControls(true, false);
+  renderProgress({ total: 0, done: 0, running: true });
   pollProgress();
   window.clearInterval(progressTimer);
   progressTimer = window.setInterval(pollProgress, 1000);
@@ -730,67 +761,35 @@ function startProgress() {
 function stopProgress() {
   window.clearInterval(progressTimer);
   $("progress").hidden = true;
+  stoppingJob = false;
+  setJobControls(false, false);
 }
 
-const diskWatch = { folder: "", count: 0 };
-
-function imageReady(folder, index) {
-  const name = `${String(index).padStart(4, "0")}.png`;
-  const url = `/media/output/${encodeURIComponent(folder)}/${encodeURIComponent("生成图")}/${encodeURIComponent(name)}`;
-  return new Promise((resolve) => {
-    const xhr = new XMLHttpRequest();
-    let settled = false;
-    const finish = (value) => {
-      if (settled) return;
-      settled = true;
-      resolve(value);
-    };
-    xhr.open("GET", url);
-    xhr.onreadystatechange = () => {
-      if (settled || xhr.readyState < XMLHttpRequest.HEADERS_RECEIVED) return;
-      const ok = xhr.status === 200;
-      finish(ok);
-      xhr.abort();
-    };
-    xhr.onerror = () => finish(false);
-    xhr.send();
-  });
-}
-
-function candidateFolder(runs) {
-  const newest = runs[0];
-  const day = newest ? String(newest.date || newest.folder.slice(0, 10)) : "";
-  if (!day) return "";
-  const numbers = runs
-    .map((run) => run.folder)
-    .filter((name) => name === day || name.startsWith(`${day}_`))
-    .map((name) => (name === day ? 1 : Number(name.slice(day.length + 1))))
-    .filter((value) => Number.isFinite(value));
-  const next = (numbers.length ? Math.max(...numbers) : 0) + 1;
-  return next <= 1 ? day : `${day}_${next}`;
+async function stopGenerate() {
+  const force = stoppingJob;
+  stoppingJob = true;
+  setJobControls(true, true);
+  if (force) {
+    $("stop-generate").textContent = "正在强制结束";
+    $("stop-progress").textContent = "正在强制结束";
+  }
+  try {
+    await fetch("/api/stop", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ force }),
+    });
+  } catch (_error) {
+    $("progress-label").textContent = "停止请求没有发出";
+  }
 }
 
 async function probeDisk() {
-  const response = await fetch("/api/runs");
-  if (!response.ok) return null;
-  const runs = (await response.json()).runs || [];
-  const folder = candidateFolder(runs);
-  if (!folder || runs.some((run) => run.folder === folder)) return null;
   const progress = await fetch("/api/progress");
-  if (progress.ok) {
-    const payload = await progress.json();
-    if (payload.folder === folder && Number(payload.done) > 0) {
-      diskWatch.folder = folder;
-      diskWatch.count = Number(payload.done);
-      return payload;
-    }
-  }
-  let count = diskWatch.folder === folder ? diskWatch.count : 0;
-  while (await imageReady(folder, count + 1)) count += 1;
-  diskWatch.folder = folder;
-  diskWatch.count = count;
-  if (!count) return null;
-  return { total: 0, done: count, ok: count, failed: 0, spent_usd: 0, budget_usd: null, current: null };
+  if (!progress.ok) return null;
+  const payload = await progress.json();
+  if (!payload.running) return null;
+  return payload;
 }
 
 async function watchRunningJob() {
@@ -803,7 +802,8 @@ async function watchRunningJob() {
   if (!disk) return;
   switchPanel("result");
   $("progress").hidden = false;
-  renderProgress(disk);
+  setJobControls(true, Boolean(disk.stopping));
+  renderProgress({ ...disk, running: true });
   window.clearInterval(progressTimer);
   progressTimer = window.setInterval(async () => {
     try {
@@ -916,6 +916,8 @@ function bind() {
   $("back-history").addEventListener("click", showHistory);
   $("preview").addEventListener("click", previewPlan);
   $("generate").addEventListener("click", generate);
+  $("stop-generate").addEventListener("click", stopGenerate);
+  $("stop-progress").addEventListener("click", stopGenerate);
   $("model").addEventListener("change", syncQuality);
   $("library-form").addEventListener("submit", saveLibrary);
   $("save-config").addEventListener("click", saveConfig);
@@ -991,7 +993,9 @@ function historyWindow(run) {
   bar.append(dots, title);
   const note = document.createElement("span");
   note.className = "window-note";
-  note.textContent = run.error_reason
+  note.textContent = run.interrupted
+    ? `${run.ok}/${run.count} 张 · 已中断 · $${Number(run.spent_usd || 0).toFixed(4)}`
+    : run.error_reason
     ? `${run.ok}/${run.count} 张 · ${run.error_reason}`
     : `${run.ok}/${run.count} 张 · $${Number(run.spent_usd || 0).toFixed(4)}`;
   if (run.preview) {
